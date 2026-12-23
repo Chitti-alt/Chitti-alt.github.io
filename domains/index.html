@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Core Domains — Chitharth J</title>
+  <meta name="description" content="Core engineering and research domains of Chitharth J: Autonomous UAV Systems, Computer Vision &amp; AI, Computational Modeling (FEA/CFD), and Quantitative Systems.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c0f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23ffffff'%3ECJ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a class="nav-brand" href="/"><span class="pulse-dot" aria-hidden="true"></span><span>CJ</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/projects/">Projects</a>
+        <a href="/domains/" class="active">Domains</a>
+        <a href="/about/">About</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-pill-btn" href="mailto:ae23b044@smail.iitm.ac.in">Email</a>
+        <a class="nav-pill-btn" href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <button class="mobile-menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
+    <a href="/">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="/domains/" class="active">Domains</a>
+    <a href="/about/">About</a>
+    <div class="mobile-drawer-divider"></div>
+    <a href="mailto:ae23b044@smail.iitm.ac.in">Email ↗</a>
+    <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/chitharth-j-53996a305/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+  </div>
+
+  <main>
+    <section class="page-intro">
+      <div class="container">
+        <div class="section-header animate-rise">
+          <h1 class="section-title">Engineering &amp; Research Domains</h1>
+          <span class="section-hint">IIT Madras · 4 core pillars</span>
+        </div>
+        <p class="section-lead animate-rise delay-1">
+          An overview of the four intersecting areas where I focus coursework, systems engineering, and open-source implementations — uniting classical aerospace mechanics with modern machine learning and quantitative methods.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 1.5rem;">
+      <div class="container">
+        <div class="domains-grid">
+          <!-- Domain 01 -->
+          <article class="domain-card reveal" id="uav">
+            <div class="domain-card-head">
+              <span class="domain-index">DOMAIN 01</span>
+              <span class="domain-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              </span>
+            </div>
+            <h2 class="domain-title">Autonomous UAV Systems</h2>
+            <p class="domain-desc">
+              Building real-time perception and mapping pipelines tailored for onboard edge compute such as NVIDIA Jetson and ROS 2 environments, grounded in mission-oriented SUAS aerial robotics workflows.
+            </p>
+            <div class="domain-metrics">
+              <div>
+                <div class="domain-metric-label">Aerial Photogrammetry</div>
+                <div class="domain-metric-sub">Heading de-rotation &amp; live mosaics</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">Path Planning (RRT)</div>
+                <div class="domain-metric-sub">Sampling-based trajectory search</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">Feature Matching</div>
+                <div class="domain-metric-sub">SuperPoint &amp; LightGlue registration</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">Guidance &amp; Navigation</div>
+                <div class="domain-metric-sub">EXIF / pose sidecar alignment</div>
+              </div>
+            </div>
+            <div class="domain-links">
+              <a class="btn btn-primary btn-sm" href="/projects/deepgeo-mapper/">DeepGeo-Mapper <span class="arrow">→</span></a>
+              <a class="btn btn-outline btn-sm" href="https://github.com/Chitti-alt/Mapping-algo" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            </div>
+          </article>
+
+          <!-- Domain 02 -->
+          <article class="domain-card reveal" id="cv">
+            <div class="domain-card-head">
+              <span class="domain-index">DOMAIN 02</span>
+              <span class="domain-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+            </div>
+            <h2 class="domain-title">Computer Vision &amp; AI</h2>
+            <p class="domain-desc">
+              Applied deep learning across object detection, vision-guided document parsing, local multimodal RAG architectures, and classical NLP pipelines engineered for practical latency and accuracy targets.
+            </p>
+            <div class="domain-metrics">
+              <div>
+                <div class="domain-metric-label">Object Detection</div>
+                <div class="domain-metric-sub">YOLOv8 &amp; torchvision workflows</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">Multimodal RAG</div>
+                <div class="domain-metric-sub">Layout-aware PDF parsing &amp; ChromaDB</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">Semantic Caching</div>
+                <div class="domain-metric-sub">Cosine similarity query interception</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">NLP Categorization</div>
+                <div class="domain-metric-sub">TF-IDF bigrams &amp; LinearSVC routing</div>
+              </div>
+            </div>
+            <div class="domain-links">
+              <a class="btn btn-primary btn-sm" href="/projects/optirag/">OptiRAG <span class="arrow">→</span></a>
+              <a class="btn btn-outline btn-sm" href="/projects/nlp-support-system/">NLP System →</a>
+            </div>
+          </article>
+
+          <!-- Domain 03 -->
+          <article class="domain-card reveal" id="modeling">
+            <div class="domain-card-head">
+              <span class="domain-index">DOMAIN 03</span>
+              <span class="domain-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </span>
+            </div>
+            <h2 class="domain-title">Computational Modeling</h2>
+            <p class="domain-desc">
+              Applying numerical methods and engineering mechanics from my Aerospace &amp; Computational Engineering dual degree to analyze physical structures, fluid flows, and discretized PDE systems.
+            </p>
+            <div class="domain-metrics">
+              <div>
+                <div class="domain-metric-label">Finite Element Analysis</div>
+                <div class="domain-metric-sub">FEA discretization &amp; solvers</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">Fluid Dynamics (CFD)</div>
+                <div class="domain-metric-sub">Aerodynamic modeling foundations</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">Numerical Differentiation</div>
+                <div class="domain-metric-sub">Stability &amp; accuracy analysis</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">Scientific Stack</div>
+                <div class="domain-metric-sub">MATLAB, SciPy, NumPy, C++</div>
+              </div>
+            </div>
+            <div class="domain-links">
+              <a class="btn btn-outline btn-sm" href="/about/">Technical Arsenal →</a>
+            </div>
+          </article>
+
+          <!-- Domain 04 -->
+          <article class="domain-card reveal" id="quant">
+            <div class="domain-card-head">
+              <span class="domain-index">DOMAIN 04</span>
+              <span class="domain-icon-box" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              </span>
+            </div>
+            <h2 class="domain-title">Quantitative Systems</h2>
+            <p class="domain-desc">
+              Developing disciplined, vectorized research pipelines for statistical arbitrage — emphasizing rigorous hypothesis testing (cointegration over naive correlation) and look-ahead-free backtest simulation.
+            </p>
+            <div class="domain-metrics">
+              <div>
+                <div class="domain-metric-label">Statistical Arbitrage</div>
+                <div class="domain-metric-sub">ADF cointegration screening (p &lt; 0.05)</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">Hedge Ratios</div>
+                <div class="domain-metric-sub">OLS spread estimation</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">Signal Normalization</div>
+                <div class="domain-metric-sub">Rolling 21-day Z-score bands</div>
+              </div>
+              <div>
+                <div class="domain-metric-label">Vectorized Backtesting</div>
+                <div class="domain-metric-sub">Sharpe, volatility &amp; drawdown metrics</div>
+              </div>
+            </div>
+            <div class="domain-links">
+              <a class="btn btn-primary btn-sm" href="/projects/pairs-trading-pipeline/">Pairs Pipeline <span class="arrow">→</span></a>
+              <a class="btn btn-outline btn-sm" href="https://github.com/Chitti-alt/Pairs-trading-strategy" target="_blank" rel="noopener noreferrer">Strategy Repo ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="callout-note reveal" style="margin-top: 2.5rem;">
+          Always eager to collaborate on autonomous systems, applied ML/vision pipelines, scientific computing, and quantitative engineering projects. Reach out directly at
+          <a href="mailto:ae23b044@smail.iitm.ac.in" class="text-accent">ae23b044@smail.iitm.ac.in</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Chitharth J</p>
+        <p class="footer-sub">IIT Madras · Chennai, India</p>
+        <a class="footer-email" href="mailto:ae23b044@smail.iitm.ac.in">ae23b044@smail.iitm.ac.in</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/chitharth-j-53996a305/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/projects/">Projects</a>
+        <a href="/about/">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/ambient.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

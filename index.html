@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chitharth J — Aerospace &amp; Computational Engineering · IIT Madras</title>
+  <meta name="description" content="Portfolio of Chitharth J — 4th-year Dual Degree student in Aerospace and Computational Engineering at IIT Madras. Building intelligent systems across autonomous UAV photogrammetry, computer vision, RAG pipelines, computational modeling, and quantitative systems.">
+  <meta property="og:title" content="Chitharth J — Portfolio">
+  <meta property="og:description" content="Aerospace &amp; Computational Engineering @ IIT Madras · UAV Systems, Computer Vision, RAG, Quantitative Systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chitti-alt.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c0f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23ffffff'%3ECJ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <!-- Floating Glass Header -->
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a class="nav-brand" href="/">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>CJ</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="active">Home</a>
+        <a href="/projects/">Projects</a>
+        <a href="/domains/">Domains</a>
+        <a href="/about/">About</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-pill-btn" href="mailto:ae23b044@smail.iitm.ac.in">Email</a>
+        <a class="nav-pill-btn" href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <button class="mobile-menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
+    <a href="/" class="active">Home</a>
+    <a href="/projects/">Projects</a>
+    <a href="/domains/">Domains</a>
+    <a href="/about/">About</a>
+    <div class="mobile-drawer-divider"></div>
+    <a href="mailto:ae23b044@smail.iitm.ac.in">Email ↗</a>
+    <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/chitharth-j-53996a305/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <!-- Non-overlapping Top Marks: Institute Seal & Monogram Avatar -->
+        <div class="hero-top-marks animate-rise">
+          <div class="iitm-seal" title="Indian Institute of Technology Madras" aria-label="IIT Madras emblem">
+            <svg viewBox="0 0 140 140" role="img" aria-label="IIT Madras Aerospace and Computational Engineering seal">
+              <defs>
+                <path id="seal-text-top" d="M 19,70 A 51,51 0 1,1 121,70" />
+                <path id="seal-text-bot" d="M 15,70 A 55,55 0 0,0 125,70" />
+              </defs>
+              <circle cx="70" cy="70" r="65" fill="#120c0c" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.5"/>
+              <circle cx="70" cy="70" r="60" fill="#5e1b18" fill-opacity="0.88" stroke="#d7a24a" stroke-opacity="0.7" stroke-width="1.5"/>
+              <circle cx="70" cy="70" r="44" fill="#0d1013" stroke="#d7a24a" stroke-opacity="0.6" stroke-width="1"/>
+              <text font-family="JetBrains Mono, monospace" font-size="8.4" font-weight="600" letter-spacing="1.8" fill="#f3e7ce">
+                <textPath href="#seal-text-top" startOffset="50%" text-anchor="middle">IIT MADRAS</textPath>
+              </text>
+              <text font-family="JetBrains Mono, monospace" font-size="6.4" font-weight="500" letter-spacing="1.35" fill="#e5c78e">
+                <textPath href="#seal-text-bot" startOffset="50%" text-anchor="middle">AERO · COMP ENG</textPath>
+              </text>
+              <!-- Stylized minimal flame / airfoil-delta emblem -->
+              <path d="M70 43 C79 56 83 65 83 73 A13 13 0 0 1 57 73 C57 65 61 56 70 43 Z" fill="#d7a24a" fill-opacity="0.22" stroke="#f59e0b" stroke-width="1.4"/>
+              <path d="M70 51 C75 60 77 66 77 71 A7 7 0 0 1 63 71 C63 66 65 60 70 51 Z" fill="#f59e0b"/>
+              <path d="M51 87 H89" stroke="#d7a24a" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M56 91 H84" stroke="#d7a24a" stroke-opacity="0.6" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="avatar-orb" title="Chitharth J — drop assets/avatar.jpg to use a headshot" aria-label="Chitharth J monogram">
+            <svg viewBox="0 0 140 140" role="img" aria-label="CJ Orbital Monogram">
+              <circle cx="70" cy="70" r="64" fill="none" stroke="#2a303c" stroke-width="1" stroke-dasharray="4 6"/>
+              <circle cx="70" cy="70" r="52" fill="none" stroke="#f59e0b" stroke-opacity="0.4" stroke-width="1.2"/>
+              <path d="M70 6 V16 M70 124 V134 M6 70 H16 M124 70 H134" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1.2"/>
+              <circle cx="107" cy="33" r="4" fill="#f59e0b"/>
+              <circle cx="33" cy="107" r="3" fill="#38bdf8"/>
+              <text x="70" y="80" text-anchor="middle" font-family="Inter, sans-serif" font-size="38" font-weight="700" letter-spacing="-1.5" fill="#f2f4f6">CJ</text>
+              <text x="70" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" letter-spacing="2" fill="#888888">AE23B044</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <!-- Left Column -->
+          <div>
+            <a class="latest-pill animate-rise delay-1" href="/projects/deepgeo-mapper/">
+              <span class="latest-pill-tag">Latest</span>
+              <span class="latest-pill-text">Built DeepGeo-Mapper — Real-Time UAV Aerial Stitcher</span>
+              <span class="latest-pill-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <p class="hero-eyebrow animate-rise delay-2">
+              Aerospace · Computer Vision · Computational Eng · Quant
+            </p>
+            <h1 class="hero-title animate-rise delay-2">Chitharth J</h1>
+            <p class="hero-subtitle animate-rise delay-3">
+              Dual Degree · Aerospace &amp; Computational Engineering · IIT Madras
+            </p>
+            <p class="hero-bio animate-rise delay-3">
+              Exploring and building intelligent, high-performance systems with real use — at the intersection of machine learning, mathematics, and mechanics. From real-time UAV photogrammetry on Jetson and layout-aware RAG engines to computational modeling and statistical arbitrage.
+            </p>
+
+            <div class="btn-row animate-rise delay-4">
+              <a class="btn btn-primary" href="/projects/">
+                View Projects <span class="arrow" aria-hidden="true">→</span>
+              </a>
+              <a class="btn btn-outline" href="mailto:ae23b044@smail.iitm.ac.in">Email</a>
+              <a class="btn btn-outline" href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn btn-outline" href="https://www.linkedin.com/in/chitharth-j-53996a305/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Simulation Panel -->
+          <div class="sim-panel animate-rise delay-3">
+            <div class="sim-canvas-wrap">
+              <canvas id="uav-sim-canvas" aria-label="Interactive UAV photogrammetry and feature matching simulation"></canvas>
+            </div>
+            <div class="sim-meta-bar">
+              <span class="sim-status">Live Sim</span>
+              <span>KPTS <strong id="sim-kpts">0</strong> · MATCH <strong id="sim-matches">0</strong> · HDG <strong id="sim-hdg">000°</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Domain & Research Map -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Research &amp; engineering map</h2>
+          <span class="section-hint">hover or click to explore</span>
+        </div>
+        <p class="section-lead reveal">
+          Work spans deep feature matching for autonomous UAV mapping, layout-aware multimodal RAG pipelines, physics-grounded computational modeling (FEA &amp; CFD), and statistical arbitrage engines built for clarity and performance.
+        </p>
+
+        <div class="map-shell reveal">
+          <div class="map-stage" data-map-stage>
+            <svg class="map-edges" aria-hidden="true"></svg>
+
+            <!-- Tier 1 -->
+            <button type="button" class="map-node" data-node="ml" style="left: 50%; top: 13%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5a2.5 2.5 0 0 0-4.96-.46 2.5 2.5 0 0 0-1.98 3 2.5 2.5 0 0 0-1.32 4.24 3 3 0 0 0 .34 5.58 2.5 2.5 0 0 0 2.96 3.08 2.5 2.5 0 0 0 4.91.05L12 20V4.5Z"/><path d="M16 8V5c0-1.1.9-2 2-2"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/></svg>
+              <span>Machine Learning</span>
+            </button>
+
+            <!-- Tier 2 -->
+            <button type="button" class="map-node" data-node="uav" style="left: 16%; top: 38%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+              <span>Autonomous UAVs</span>
+            </button>
+
+            <button type="button" class="map-node" data-node="cv" style="left: 38%; top: 38%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Computer Vision</span>
+            </button>
+
+            <button type="button" class="map-node" data-node="rag" style="left: 62%; top: 38%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>LLM &amp; RAG Systems</span>
+            </button>
+
+            <button type="button" class="map-node" data-node="nlp" style="left: 84%; top: 38%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+              <span>NLP Pipelines</span>
+            </button>
+
+            <!-- Tier 3 -->
+            <button type="button" class="map-node" data-node="matching" style="left: 24%; top: 65%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M8.5 7.5 15.5 16.5"/><path d="M9 6h6"/></svg>
+              <span>Feature Matching</span>
+            </button>
+
+            <button type="button" class="map-node" data-node="modeling" style="left: 51%; top: 65%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              <span>Computational Modeling</span>
+            </button>
+
+            <button type="button" class="map-node" data-node="quant" style="left: 78%; top: 65%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+              <span>Quantitative Systems</span>
+            </button>
+
+            <!-- Tier 4 -->
+            <button type="button" class="map-node" data-node="dsa" style="left: 36%; top: 88%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9"/><path d="M12 14v1"/></svg>
+              <span>Data Structures</span>
+            </button>
+
+            <button type="button" class="map-node" data-node="db" style="left: 65%; top: 88%;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+              <span>Database &amp; Backend</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="map-readout reveal" data-map-readout role="status" aria-live="polite">
+          <span>Hover or click a domain node to explore connected implementations and projects.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work Teaser -->
+    <section class="section" style="padding-top: 1rem;">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title">Selected work</h2>
+          <a class="section-hint text-accent" href="/projects/">view all 9 repos →</a>
+        </div>
+
+        <div class="teaser-grid">
+          <a class="teaser-card reveal" href="/projects/deepgeo-mapper/">
+            <span class="teaser-card-eyebrow">Autonomous UAV · Computer Vision</span>
+            <h3 class="teaser-card-title">DeepGeo-Mapper: On-Loop Aerial Stitcher</h3>
+            <p class="teaser-card-desc">Real-time aerial photogrammetry pipeline pairing SuperPoint + LightGlue registration with DP seam blending and heading de-rotation for Jetson &amp; ROS 2.</p>
+            <div class="teaser-card-foot">
+              <span>Python · PyTorch · OpenCV</span>
+              <span class="teaser-card-link">Case study →</span>
+            </div>
+          </a>
+
+          <a class="teaser-card reveal" href="/projects/optirag/">
+            <span class="teaser-card-eyebrow">LLM Systems · Semantic Caching</span>
+            <h3 class="teaser-card-title">OptiRAG Document Intelligence Engine</h3>
+            <p class="teaser-card-desc">Layout-aware RAG pipeline preserving engineering equations and tables, backed by ChromaDB and a cosine-similarity semantic cache over FastAPI.</p>
+            <div class="teaser-card-foot">
+              <span>FastAPI · ChromaDB · Gemini</span>
+              <span class="teaser-card-link">Case study →</span>
+            </div>
+          </a>
+
+          <a class="teaser-card reveal" href="/projects/pairs-trading-pipeline/">
+            <span class="teaser-card-eyebrow">Quantitative Systems · StatArb</span>
+            <h3 class="teaser-card-title">Cointegrated Pairs Trading Pipeline</h3>
+            <p class="teaser-card-desc">Vectorized mean-reversion backtester scanning asset universes with ADF cointegration tests, OLS hedge ratios, rolling 21-day Z-scores, and shift(1) execution.</p>
+            <div class="teaser-card-foot">
+              <span>NumPy · Pandas · statsmodels</span>
+              <span class="teaser-card-link">Case study →</span>
+            </div>
+          </a>
+
+          <a class="teaser-card reveal" href="/projects/nlp-support-system/">
+            <span class="teaser-card-eyebrow">NLP · Classification</span>
+            <h3 class="teaser-card-title">NLP Support Ticket Categorization</h3>
+            <p class="teaser-card-desc">End-to-end text preprocessing, TF-IDF bigram vectorization, LinearSVC classification (&gt;90% on noisy synthetic data), and automated reply routing.</p>
+            <div class="teaser-card-foot">
+              <span>scikit-learn · NLTK · Jupyter</span>
+              <span class="teaser-card-link">Case study →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Chitharth J</p>
+        <p class="footer-sub">IIT Madras · Chennai, India</p>
+        <a class="footer-email" href="mailto:ae23b044@smail.iitm.ac.in">ae23b044@smail.iitm.ac.in</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/chitharth-j-53996a305/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/projects/">Projects</a>
+        <a href="/about/">About</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/ambient.js"></script>
+  <script src="/assets/uav-sim.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

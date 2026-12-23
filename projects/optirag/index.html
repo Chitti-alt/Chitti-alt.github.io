@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OptiRAG — Case Study · Chitharth J</title>
+  <meta name="description" content="Technical case study for OptiRAG: Layout-Aware Document Intelligence and Semantic Caching Engine built with Unstructured.io, ChromaDB, SentenceTransformers, FastAPI, and Gemini.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c0f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23ffffff'%3ECJ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a class="nav-brand" href="/"><span class="pulse-dot" aria-hidden="true"></span><span>CJ</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/projects/" class="active">Projects</a>
+        <a href="/domains/">Domains</a>
+        <a href="/about/">About</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-pill-btn" href="mailto:ae23b044@smail.iitm.ac.in">Email</a>
+        <a class="nav-pill-btn" href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <button class="mobile-menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
+    <a href="/">Home</a>
+    <a href="/projects/" class="active">Projects</a>
+    <a href="/domains/">Domains</a>
+    <a href="/about/">About</a>
+    <div class="mobile-drawer-divider"></div>
+    <a href="mailto:ae23b044@smail.iitm.ac.in">Email ↗</a>
+    <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a class="back-link" href="/projects/">← Back to projects</a>
+        <p class="hero-eyebrow animate-rise">AI · Multimodal RAG · Semantic Caching</p>
+        <h1 class="case-title animate-rise delay-1">OptiRAG: Layout-Aware Document Intelligence &amp; Semantic Cache</h1>
+        <p class="case-lead animate-rise delay-2">
+          A Retrieval-Augmented Generation backend built for dense engineering PDFs — combining vision-based layout chunking with a cosine-similarity vector cache to eliminate redundant LLM calls.
+        </p>
+        <div class="btn-row animate-rise delay-3">
+          <a class="btn btn-outline btn-sm" href="https://github.com/Chitti-alt/OptiRAG-Document-Intelligence-Semantic-Caching-Engine" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="container case-study-body">
+      <h2>Overview</h2>
+      <p>
+        Standard character-window RAG chunking slices right through engineering equations, multi-column proofs, and telemetry tables — destroying context before embedding even begins. OptiRAG addresses both retrieval quality and inference latency by parsing PDFs with vision-based layout detection and placing a local semantic cache in front of the generative model.
+      </p>
+
+      <h2>Pipeline Architecture</h2>
+      <div class="arch-figure">
+        <svg viewBox="0 0 740 175" role="img" aria-label="OptiRAG architecture showing Unstructured parsing, ChromaDB indexing, semantic cache check, and FastAPI endpoint">
+          <defs>
+            <marker id="arr-rag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+            </marker>
+            <marker id="arr-mint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#8bd0a0"/>
+            </marker>
+          </defs>
+          <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+            <rect x="14" y="54" width="118" height="66" rx="10" fill="#12161a" stroke="#3a4048"/>
+            <text x="73" y="82" font-size="10.5" fill="#f2f4f6" font-weight="600">USER QUERY</text>
+            <text x="73" y="99" font-size="8.5" fill="#888888">FastAPI async</text>
+
+            <line x1="132" y1="87" x2="162" y2="87" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arr-rag)"/>
+
+            <rect x="166" y="54" width="142" height="66" rx="10" fill="#12161a" stroke="#38bdf8" stroke-opacity="0.55"/>
+            <text x="237" y="82" font-size="10.5" fill="#38bdf8" font-weight="600">EMBEDDER</text>
+            <text x="237" y="99" font-size="8.5" fill="#c8cdd4">all-MiniLM-L6-v2</text>
+
+            <line x1="308" y1="87" x2="338" y2="87" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arr-rag)"/>
+
+            <rect x="342" y="48" width="150" height="78" rx="10" fill="#1a1711" stroke="#f59e0b" stroke-opacity="0.65"/>
+            <text x="417" y="79" font-size="10.5" fill="#f59e0b" font-weight="600">SEMANTIC CACHE</text>
+            <text x="417" y="97" font-size="8.5" fill="#c8cdd4">cos(q, k) &gt; 0.85 ?</text>
+            <text x="417" y="112" font-size="7.8" fill="#888888">ChromaDB persistent</text>
+
+            <!-- Hit -->
+            <path d="M 492 68 L 548 44" stroke="#8bd0a0" stroke-width="1.6" fill="none" marker-end="url(#arr-mint)"/>
+            <rect x="554" y="18" width="170" height="52" rx="10" fill="#101a15" stroke="#8bd0a0" stroke-opacity="0.55"/>
+            <text x="639" y="41" font-size="10" fill="#8bd0a0" font-weight="600">HIT → CACHED ANSWER</text>
+            <text x="639" y="57" font-size="8.2" fill="#c8cdd4">Bypasses LLM API call</text>
+
+            <!-- Miss -->
+            <path d="M 492 106 L 548 128" stroke="#f59e0b" stroke-width="1.6" fill="none" stroke-dasharray="4 3" marker-end="url(#arr-rag)"/>
+            <rect x="554" y="102" width="170" height="54" rx="10" fill="#12161a" stroke="#f59e0b" stroke-opacity="0.5"/>
+            <text x="639" y="125" font-size="10" fill="#f59e0b" font-weight="600">MISS → RAG + GEMINI</text>
+            <text x="639" y="142" font-size="8.2" fill="#c8cdd4">Unstructured chunks → store</text>
+          </g>
+        </svg>
+        <p class="arch-caption">Dual-path serving architecture avoiding external LLM round-trips when semantically equivalent queries hit cache.</p>
+      </div>
+
+      <h2>Layout-Aware Ingestion</h2>
+      <p>
+        Using the <code>unstructured</code> library, OptiRAG runs object-detection-backed partitioning over engineering PDFs (such as aerospace textbooks and aerodynamic telemetry reports). Contiguous mathematical structures — like turbomachinery velocity triangles — and structured data tables remain unified inside single semantic chunks prior to embedding and persistence in ChromaDB.
+      </p>
+
+      <h2>Semantic Vector Caching</h2>
+      <p>
+        Incoming user queries are encoded locally with HuggingFace <code>SentenceTransformers</code> (<code>all-MiniLM-L6-v2</code>). Before calling the LLM, the cache computes cosine similarity against stored query embeddings:
+      </p>
+      <div class="math-card">
+        $$\text{sim}(\mathbf{q}, \mathbf{k}) = \frac{\mathbf{q} \cdot \mathbf{k}}{\|\mathbf{q}\|_2 \, \|\mathbf{k}\|_2} &gt; 0.85$$
+      </div>
+      <p>
+        When a previously answered query clears the similarity threshold, the cached answer is returned immediately — cutting redundant API calls and lowering response latency significantly (designed for up to ~90% reduction on repeated query workloads).
+      </p>
+
+      <h2>Core Stack</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Technology</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Document Parsing</td>
+              <td><code>Unstructured.io</code></td>
+              <td>Vision/layout-aware chunking preserving equations &amp; tables</td>
+            </tr>
+            <tr>
+              <td>Embeddings</td>
+              <td><code>all-MiniLM-L6-v2</code></td>
+              <td>Compact local dense vectors for retrieval &amp; cache matching</td>
+            </tr>
+            <tr>
+              <td>Vector Store</td>
+              <td><code>ChromaDB</code></td>
+              <td>Persistent local storage for document &amp; cache collections</td>
+            </tr>
+            <tr>
+              <td>LLM Engine</td>
+              <td>Google Gemini API</td>
+              <td>Grounded answer synthesis on cache misses</td>
+            </tr>
+            <tr>
+              <td>API Layer</td>
+              <td><code>FastAPI</code> + <code>Uvicorn</code></td>
+              <td>Asynchronous REST interface ready for client frontends</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Chitharth J</p>
+        <p class="footer-sub">IIT Madras · Chennai, India</p>
+        <a class="footer-email" href="mailto:ae23b044@smail.iitm.ac.in">ae23b044@smail.iitm.ac.in</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/chitharth-j-53996a305/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/projects/">Projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="/assets/ambient.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepGeo-Mapper — Case Study · Chitharth J</title>
+  <meta name="description" content="Technical case study for DeepGeo-Mapper (Mapping-algo): real-time UAV aerial photogrammetry and mosaic stitching with SuperPoint, LightGlue, and OpenCV seam blending.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c0f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23ffffff'%3ECJ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a class="nav-brand" href="/"><span class="pulse-dot" aria-hidden="true"></span><span>CJ</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/projects/" class="active">Projects</a>
+        <a href="/domains/">Domains</a>
+        <a href="/about/">About</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-pill-btn" href="mailto:ae23b044@smail.iitm.ac.in">Email</a>
+        <a class="nav-pill-btn" href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <button class="mobile-menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
+    <a href="/">Home</a>
+    <a href="/projects/" class="active">Projects</a>
+    <a href="/domains/">Domains</a>
+    <a href="/about/">About</a>
+    <div class="mobile-drawer-divider"></div>
+    <a href="mailto:ae23b044@smail.iitm.ac.in">Email ↗</a>
+    <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a class="back-link" href="/projects/">← Back to projects</a>
+        <p class="hero-eyebrow animate-rise">Autonomous UAV · Computer Vision</p>
+        <h1 class="case-title animate-rise delay-1">DeepGeo-Mapper: On-Loop Aerial Mosaic Stitcher</h1>
+        <p class="case-lead animate-rise delay-2">
+          A self-contained, single-file real-time photogrammetry pipeline engineered for autonomous UAV SUAS mapping sorties on NVIDIA Jetson and ROS 2 environments.
+        </p>
+        <div class="btn-row animate-rise delay-3">
+          <a class="btn btn-outline btn-sm" href="https://github.com/Chitti-alt/Mapping-algo" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="container case-study-body">
+      <h2>Overview</h2>
+      <p>
+        Classical aerial stitching pipelines relying on hand-crafted descriptors often break down over repetitive, low-texture agricultural terrain, sharp solar glare, or fast yaw transitions during autonomous flights. DeepGeo-Mapper replaces brittle extraction with learned <code>SuperPoint</code> keypoints and <code>LightGlue</code> matching inside a single deployable script (<code>mapper.py</code>), combining modern deep registration with OpenCV detail-blending compositors.
+      </p>
+      <p>
+        Rather than waiting for post-flight batch reconstruction, the pipeline polls an incoming image directory continuously (<code>POLL_INTERVAL_S = 0.5</code>), registers each frame against a sliding window of recent frames (<code>SEARCH_WINDOW = 5</code>), and incrementally builds a north-up composite map saved both periodically and on sortie idle timeout.
+      </p>
+
+      <h2>System Architecture</h2>
+      <div class="arch-figure">
+        <svg viewBox="0 0 740 165" role="img" aria-label="DeepGeo-Mapper pipeline from frame watcher through de-rotation, SuperPoint/LightGlue, homography, and seam blending">
+          <defs>
+            <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+            </marker>
+          </defs>
+          <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+            <rect x="12" y="42" width="118" height="72" rx="10" fill="#12161a" stroke="#3a4048"/>
+            <text x="71" y="72" font-size="10.5" fill="#f2f4f6" font-weight="600">DIR WATCHER</text>
+            <text x="71" y="90" font-size="8.5" fill="#888888">0.5s poll · 4thave/</text>
+
+            <line x1="130" y1="78" x2="156" y2="78" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+
+            <rect x="160" y="42" width="122" height="72" rx="10" fill="#12161a" stroke="#38bdf8" stroke-opacity="0.55"/>
+            <text x="221" y="72" font-size="10.5" fill="#38bdf8" font-weight="600">PREPROCESS</text>
+            <text x="221" y="90" font-size="8.5" fill="#c8cdd4">Yaw + CLAHE + 0.25x</text>
+
+            <line x1="282" y1="78" x2="308" y2="78" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+
+            <rect x="312" y="42" width="132" height="72" rx="10" fill="#1a1711" stroke="#f59e0b" stroke-opacity="0.65"/>
+            <text x="378" y="72" font-size="10.5" fill="#f59e0b" font-weight="600">SUPERPOINT + LG</text>
+            <text x="378" y="90" font-size="8.5" fill="#c8cdd4">1024 kpts · window 5</text>
+
+            <line x1="444" y1="78" x2="470" y2="78" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+
+            <rect x="474" y="42" width="118" height="72" rx="10" fill="#12161a" stroke="#8bd0a0" stroke-opacity="0.55"/>
+            <text x="533" y="72" font-size="10.5" fill="#8bd0a0" font-weight="600">ESTIMATION</text>
+            <text x="533" y="90" font-size="8.5" fill="#c8cdd4">8-DOF Homography</text>
+
+            <line x1="592" y1="78" x2="618" y2="78" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arrow-amber)"/>
+
+            <rect x="622" y="42" width="106" height="72" rx="10" fill="#12161a" stroke="#f59e0b" stroke-opacity="0.5"/>
+            <text x="675" y="72" font-size="10.5" fill="#f2f4f6" font-weight="600">COMPOSITE</text>
+            <text x="675" y="90" font-size="8.5" fill="#888888">Seam / ICM Blend</text>
+
+            <text x="370" y="144" font-size="9" fill="#666666">AUTOSAVE EVERY 30 FRAMES · 300s IDLE TIMEOUT → final_map.png</text>
+          </g>
+        </svg>
+        <p class="arch-caption">On-loop execution flow inside <code>mapper.py</code> for real-time headless ROS 2 or visualized desktop operation.</p>
+      </div>
+
+      <h2>Registration &amp; Motion Model</h2>
+      <p>
+        Before feature extraction, camera yaw is extracted from EXIF metadata or an optional <code>poses.csv</code> sidecar so frames are canonically de-rotated toward north-up orientation. CLAHE luminance normalization is optionally applied on the extraction path to stabilize descriptor responses across cloud shadows and sunlit patches.
+      </p>
+      <p>
+        Each incoming frame is registered against matched keypoints using either an 8-DOF planar homography (recommended default) or a 3-DOF similarity transform:
+      </p>
+      <div class="math-card">
+        $$s \begin{bmatrix} x' \\ y' \\ 1 \end{bmatrix} = H \begin{bmatrix} x \\ y \\ 1 \end{bmatrix}, \qquad H \in \mathbb{R}^{3 \times 3}$$
+      </div>
+
+      <h2 id="blending">Seam Blending &amp; Deghosting</h2>
+      <p>
+        To eliminate double edges and ghosting around parallax or moving objects, <code>mapper.py</code> supports four configurable blending modes — <code>seam</code> (default), <code>multiband</code>, <code>feather</code>, and <code>overwrite</code> — paired with dynamic illumination compensation (ICM luminance mean/std matching).
+      </p>
+      <ul>
+        <li><strong>GraphCut &amp; DP Seam Finders:</strong> Uses OpenCV's detail seam-finding APIs (<code>cv2.detail_DpSeamFinder</code>) with automatic Voronoi fallback to DP when configured for safe real-time runs.</li>
+        <li><strong>Autonomous Shutdown:</strong> Emits idle heartbeats every <code>10s</code> and flushes the final mosaic automatically after <code>IDLE_TIMEOUT_S = 300.0</code> seconds (overridable via environment variable), while checkpointing every <code>30</code> frames.</li>
+      </ul>
+
+      <h2>Top-Level Configuration Knobs</h2>
+      <pre><code>SCALE = 0.25             # Frame resize factor before feature extraction
+DEVICE = "cuda"          # 'cuda' (Jetson GPU) or 'cpu'
+BLEND_MODE = "seam"      # 'seam' | 'multiband' | 'feather' | 'overwrite'
+MOTION_MODEL = "homography"  # 'homography' (8-DOF) | 'similarity' (3-DOF)
+MAX_KPTS = 1024          # SuperPoint keypoint budget per frame
+SEARCH_WINDOW = 5        # Recent frames checked for overlap registration
+AUTOSAVE_EVERY_N = 30    # Periodic mosaic checkpoint interval</code></pre>
+
+      <h2>Validated Environment Matrix</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Expected Version</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Python</code></td>
+              <td>3.10+</td>
+              <td>Recommended for ROS 2 Humble / Jetson JetPack</td>
+            </tr>
+            <tr>
+              <td><code>NumPy</code></td>
+              <td>1.26.4</td>
+              <td>Runtime version guard enforced on startup</td>
+            </tr>
+            <tr>
+              <td><code>OpenCV</code></td>
+              <td>4.13.0</td>
+              <td>GraphCut, DP Seam Finders, Voronoi fallback</td>
+            </tr>
+            <tr>
+              <td><code>PyTorch</code></td>
+              <td>2.8.0</td>
+              <td>CUDA-accelerated deep feature inference</td>
+            </tr>
+            <tr>
+              <td><code>LightGlue</code></td>
+              <td>Latest</td>
+              <td><code>SuperPoint</code> extraction &amp; adaptive matching</td>
+            </tr>
+            <tr>
+              <td><code>Pillow</code></td>
+              <td>Latest</td>
+              <td>EXIF GPS &amp; yaw metadata parsing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Chitharth J</p>
+        <p class="footer-sub">IIT Madras · Chennai, India</p>
+        <a class="footer-email" href="mailto:ae23b044@smail.iitm.ac.in">ae23b044@smail.iitm.ac.in</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/chitharth-j-53996a305/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/projects/">Projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="/assets/ambient.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

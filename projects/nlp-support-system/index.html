@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NLP Customer Support System — Case Study · Chitharth J</title>
+  <meta name="description" content="Technical case study for NLP-Customer-support-system: automated ticket categorization using text preprocessing, TF-IDF bigrams, and LinearSVC with automated reply templates.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c0f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23ffffff'%3ECJ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a class="nav-brand" href="/"><span class="pulse-dot" aria-hidden="true"></span><span>CJ</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/projects/" class="active">Projects</a>
+        <a href="/domains/">Domains</a>
+        <a href="/about/">About</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-pill-btn" href="mailto:ae23b044@smail.iitm.ac.in">Email</a>
+        <a class="nav-pill-btn" href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <button class="mobile-menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
+    <a href="/">Home</a>
+    <a href="/projects/" class="active">Projects</a>
+    <a href="/domains/">Domains</a>
+    <a href="/about/">About</a>
+    <div class="mobile-drawer-divider"></div>
+    <a href="mailto:ae23b044@smail.iitm.ac.in">Email ↗</a>
+    <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a class="back-link" href="/projects/">← Back to projects</a>
+        <p class="hero-eyebrow animate-rise">NLP · Classical ML · Automation</p>
+        <h1 class="case-title animate-rise delay-1">NLP Customer Support Ticket Categorization System</h1>
+        <p class="case-lead animate-rise delay-2">
+          A lightweight, fast text-classification pipeline built with TF-IDF bigram vectorization and a Linear Support Vector Classifier to route noisy customer inquiries into actionable queues with suggested response templates.
+        </p>
+        <div class="btn-row animate-rise delay-3">
+          <a class="btn btn-outline btn-sm" href="https://github.com/Chitti-alt/NLP-Customer-support-system" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="container case-study-body">
+      <h2>Overview</h2>
+      <p>
+        Support teams spend significant manual triage effort sorting free-text customer inquiries into buckets such as <strong>Billing</strong>, <strong>Technical Issues</strong>, and <strong>Product Inquiries</strong>. Rather than deploying a heavyweight transformer when lexical signals are strong, this pipeline benchmarks a clean, fast classical ML baseline combining normalization, lemmatization, bigram TF-IDF features, and <code>LinearSVC</code>.
+      </p>
+
+      <h2>Synthetic Noise Injection</h2>
+      <p>
+        To stress-test classification robustness against realistic customer typing habits, the project includes a dataset generator producing <code>1,000</code> labeled rows (<code>customer_support_tickets.csv</code>) augmented with synthetic typos and informal slang.
+      </p>
+
+      <h2>Preprocessing &amp; Modeling Pipeline</h2>
+      <ul>
+        <li><strong>Text Cleaning:</strong> Lowercasing, punctuation normalization, stopword removal, and lemmatization via <code>NLTK</code>.</li>
+        <li><strong>Feature Extraction:</strong> Unigram + bigram TF-IDF vectorization capturing domain phrases (e.g., <em>"double charged"</em>, <em>"app crash"</em>) over high-dimensional sparse representations:</li>
+      </ul>
+      <div class="math-card">
+        $$\text{tfidf}(t, d) = \text{tf}(t, d) \cdot \log\!\left(\frac{N}{\text{df}(t)}\right)$$
+      </div>
+      <ul>
+        <li><strong>Classifier:</strong> <code>LinearSVC</code> maximizes separating margins between ticket classes cleanly in sparse high-dimensional bigram space, achieving <code>&gt;90%</code> accuracy on the project's synthetic evaluation split.</li>
+        <li><strong>Evaluation &amp; Routing:</strong> Plots a confusion-matrix heatmap via Matplotlib/Seaborn to inspect misclassifications and maps predicted labels directly to automated reply templates.</li>
+      </ul>
+
+      <h2>Repository Contents</h2>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>NLP_Customer_Support.ipynb</code></td>
+              <td>Training, TF-IDF + LinearSVC evaluation, confusion matrix, and auto-reply logic</td>
+            </tr>
+            <tr>
+              <td><code>customer_support_tickets.csv</code></td>
+              <td>1,000-row synthetic noisy ticket corpus with category labels</td>
+            </tr>
+            <tr>
+              <td><code>README.md</code></td>
+              <td>Environment setup and notebook execution steps</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Chitharth J</p>
+        <p class="footer-sub">IIT Madras · Chennai, India</p>
+        <a class="footer-email" href="mailto:ae23b044@smail.iitm.ac.in">ae23b044@smail.iitm.ac.in</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/chitharth-j-53996a305/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/projects/">Projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="/assets/ambient.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cointegrated Pairs Trading Pipeline — Case Study · Chitharth J</title>
+  <meta name="description" content="Technical case study for Cointegrated-Pairs-Trading-Pipeline: ADF cointegration testing, OLS hedge ratios, rolling 21-day Z-scores, and vectorized look-ahead-free backtesting.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c0f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23ffffff'%3ECJ%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+  <div class="vignette-overlay" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a class="nav-brand" href="/"><span class="pulse-dot" aria-hidden="true"></span><span>CJ</span></a>
+      <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/projects/" class="active">Projects</a>
+        <a href="/domains/">Domains</a>
+        <a href="/about/">About</a>
+      </div>
+      <div class="nav-actions">
+        <a class="nav-pill-btn" href="mailto:ae23b044@smail.iitm.ac.in">Email</a>
+        <a class="nav-pill-btn" href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <button class="mobile-menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
+    </nav>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
+    <a href="/">Home</a>
+    <a href="/projects/" class="active">Projects</a>
+    <a href="/domains/">Domains</a>
+    <a href="/about/">About</a>
+    <div class="mobile-drawer-divider"></div>
+    <a href="mailto:ae23b044@smail.iitm.ac.in">Email ↗</a>
+    <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </div>
+
+  <main>
+    <section class="case-hero">
+      <div class="container">
+        <a class="back-link" href="/projects/">← Back to projects</a>
+        <p class="hero-eyebrow animate-rise">Quantitative Systems · Statistical Arbitrage</p>
+        <h1 class="case-title animate-rise delay-1">Cointegrated Pairs Trading &amp; Vectorized Backtester</h1>
+        <p class="case-lead animate-rise delay-2">
+          A vectorized equity statistical arbitrage research pipeline combining Augmented Dickey-Fuller cointegration screening, OLS hedge ratio estimation, rolling Z-score signals, and strict look-ahead bias prevention.
+        </p>
+        <div class="btn-row animate-rise delay-3">
+          <a class="btn btn-outline btn-sm" href="https://github.com/Chitti-alt/Cointegrated-Pairs-Trading-Pipeline" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <article class="container case-study-body">
+      <h2>Overview</h2>
+      <p>
+        Rather than predicting directional equity returns, statistical arbitrage identifies pairs of securities whose price spread exhibits stationary mean reversion. Simple correlation can be spurious on non-stationary price series; this pipeline uses <code>statsmodels</code> Augmented Dickey-Fuller (ADF) tests to screen all candidate pairs in a ticker universe for statistically significant cointegration (<code>p &lt; 0.05</code>).
+      </p>
+
+      <h2>Mathematical Formulation</h2>
+      <p>Given historical price series for assets $A$ and $B$, the hedge ratio $n$ is estimated via Ordinary Least Squares (OLS) regression:</p>
+      <div class="math-card">
+        $$P_A(t) = \alpha + n \cdot P_B(t) + \epsilon_t$$
+      </div>
+      <p>The spread and its normalized 21-day rolling Z-score are then constructed as:</p>
+      <div class="math-card">
+        $$S_t = P_A(t) - n \cdot P_B(t), \qquad Z_t = \frac{S_t - \mu_{21,t}}{\sigma_{21,t}}$$
+      </div>
+      <ul>
+        <li><strong>Short Spread ($Z_t &gt; 2$):</strong> Short asset $A$, long asset $B$ when the spread widens abnormally.</li>
+        <li><strong>Long Spread ($Z_t &lt; -2$):</strong> Long asset $A$, short asset $B$ when the spread compresses abnormally.</li>
+        <li><strong>Mean-Reversion Exit ($Z_t = 0$):</strong> Close open exposure as the spread reverts to rolling equilibrium.</li>
+      </ul>
+
+      <h2>Pipeline Workflow</h2>
+      <div class="arch-figure">
+        <svg viewBox="0 0 740 130" role="img" aria-label="Pairs trading pipeline stages from Yahoo Finance prices to backtest analytics">
+          <defs>
+            <marker id="arr-q" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+            </marker>
+          </defs>
+          <g font-family="JetBrains Mono, monospace" text-anchor="middle">
+            <rect x="10" y="30" width="106" height="62" rx="9" fill="#12161a" stroke="#3a4048"/>
+            <text x="63" y="58" font-size="9.5" fill="#f2f4f6" font-weight="600">YFINANCE</text>
+            <text x="63" y="74" font-size="8" fill="#888888">Universe prices</text>
+            <line x1="116" y1="61" x2="136" y2="61" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#arr-q)"/>
+
+            <rect x="140" y="30" width="110" height="62" rx="9" fill="#12161a" stroke="#38bdf8" stroke-opacity="0.5"/>
+            <text x="195" y="58" font-size="9.5" fill="#38bdf8" font-weight="600">ADF SCREEN</text>
+            <text x="195" y="74" font-size="8" fill="#c8cdd4">Lowest p &lt; 0.05</text>
+            <line x1="250" y1="61" x2="270" y2="61" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#arr-q)"/>
+
+            <rect x="274" y="30" width="106" height="62" rx="9" fill="#12161a" stroke="#3a4048"/>
+            <text x="327" y="58" font-size="9.5" fill="#f2f4f6" font-weight="600">OLS HEDGE</text>
+            <text x="327" y="74" font-size="8" fill="#888888">Spread S_t</text>
+            <line x1="380" y1="61" x2="400" y2="61" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#arr-q)"/>
+
+            <rect x="404" y="30" width="110" height="62" rx="9" fill="#1a1711" stroke="#f59e0b" stroke-opacity="0.6"/>
+            <text x="459" y="58" font-size="9.5" fill="#f59e0b" font-weight="600">Z-SCORE</text>
+            <text x="459" y="74" font-size="8" fill="#c8cdd4">21d window ±2σ</text>
+            <line x1="514" y1="61" x2="534" y2="61" stroke="#f59e0b" stroke-width="1.4" marker-end="url(#arr-q)"/>
+
+            <rect x="538" y="30" width="190" height="62" rx="9" fill="#101a15" stroke="#8bd0a0" stroke-opacity="0.5"/>
+            <text x="633" y="58" font-size="9.5" fill="#8bd0a0" font-weight="600">VECTORIZED BACKTEST</text>
+            <text x="633" y="74" font-size="8" fill="#c8cdd4">shift(1) · Sharpe · Drawdown</text>
+          </g>
+        </svg>
+        <p class="arch-caption">End-to-end NumPy / Pandas vectorized simulation workflow inside <code>Cointegrated_Pairs_trading.py</code>.</p>
+      </div>
+
+      <h2>Look-Ahead Bias Prevention</h2>
+      <p>
+        A frequent mistake in naive backtests is executing on the same bar that produced the signal. All signal arrays are explicitly shifted forward by one trading day before applying daily asset returns:
+      </p>
+      <pre><code>positions = signals.shift(1)</code></pre>
+      <p>
+        Combined with boolean masking across Pandas/NumPy arrays, the backtester evaluates cumulative returns, annualized return, annualized volatility, Sharpe ratio, and maximum drawdown without Python row loops — outputting a two-panel Matplotlib dashboard comparing equity curve against rolling Z-score regimes.
+      </p>
+
+      <div class="callout-note">
+        <strong>Honest Research Note:</strong> Cointegration relationships are regime-dependent and can break down out of sample — for example, the committed sample run on <code>MS &amp; WFC</code> (2020–2024) in the repository illustrates how structural shifts and static parameters can produce negative realized Sharpe (<code>-0.09</code>, max drawdown <code>-27.50%</code>), underscoring why walk-forward validation, transaction costs, and stop-loss rules matter in production StatArb.
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Chitharth J</p>
+        <p class="footer-sub">IIT Madras · Chennai, India</p>
+        <a class="footer-email" href="mailto:ae23b044@smail.iitm.ac.in">ae23b044@smail.iitm.ac.in</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/chitharth-j-53996a305/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/projects/">Projects</a>
+      </div>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+  <script src="/assets/ambient.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
