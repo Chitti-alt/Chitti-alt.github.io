@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects — Chitharth J</title>
-  <meta name="description" content="Selected engineering and technical projects by Chitharth J: UAV photogrammetry, layout-aware RAG, statistical arbitrage pipelines, NLP classification, C++ compression, and MySQL systems.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0c0f'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f59e0b' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23ffffff'%3ECJ%3C/text%3E%3C/svg%3E">
+  <title>Projects — Chitharth Jeevachithan</title>
+  <meta name="description" content="Software, AI, computer vision, and quantitative engineering projects by Chitharth Jeevachithan — sourced from GitHub.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060911'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%232dd4bf' stroke-width='2.5'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-family='monospace' font-weight='700' font-size='22' fill='%23f8fafc'%3ECJ%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
@@ -21,6 +21,7 @@
       <div class="nav-links">
         <a href="/">Home</a>
         <a href="/projects/" class="active">Projects</a>
+        <a href="/experience/">Experience</a>
         <a href="/domains/">Domains</a>
         <a href="/about/">About</a>
       </div>
@@ -35,6 +36,7 @@
   <div class="mobile-drawer" id="mobile-drawer" data-mobile-drawer>
     <a href="/">Home</a>
     <a href="/projects/" class="active">Projects</a>
+    <a href="/experience/">Experience</a>
     <a href="/domains/">Domains</a>
     <a href="/about/">About</a>
     <div class="mobile-drawer-divider"></div>
@@ -47,91 +49,16 @@
     <section class="page-intro">
       <div class="container">
         <div class="section-header animate-rise">
-          <h1 class="section-title">Selected engineering &amp; technical projects</h1>
+          <h1 class="section-title">Software, AI &amp; Quant Projects</h1>
           <span class="section-hint">4 case studies · 5 systems</span>
         </div>
       </div>
     </section>
 
-    <!-- Flagship Projects -->
     <section style="padding-bottom: 2.5rem;">
       <div class="container">
 
-        <!-- Project 1: DeepGeo-Mapper -->
-        <article class="project-row reveal">
-          <div>
-            <div class="project-meta">
-              <span class="project-meta-cat">Autonomous UAV · Computer Vision</span>
-              <span class="project-meta-sep">—</span>
-              <span class="project-meta-repo">Chitti-alt/Mapping-algo</span>
-            </div>
-            <h2 class="project-title">DeepGeo-Mapper: Real-Time Aerial Mosaic Stitcher</h2>
-            <p class="project-desc">
-              A self-contained, single-file aerial photogrammetry pipeline built for autonomous UAV mapping missions on NVIDIA Jetson and ROS 2. Pairs deep feature extraction (<code>SuperPoint</code>) and matching (<code>LightGlue</code>) with OpenCV detail seam blending to composite north-up orthomosaics on the fly.
-            </p>
-            <div class="outcome-box">
-              <span class="outcome-label">↳ Highlights:</span>
-              Live directory watcher with <code>300s</code> idle-timeout autosave, EXIF/<code>poses.csv</code> yaw de-rotation, ICM &amp; CLAHE illumination compensation, and multi-mode deghosting (<code>seam</code>, <code>multiband</code>, <code>feather</code>).
-            </div>
-            <div class="tag-row">
-              <span class="tag">PyTorch 2.8</span>
-              <span class="tag">SuperPoint</span>
-              <span class="tag">LightGlue</span>
-              <span class="tag">OpenCV 4.13</span>
-              <span class="tag">ROS 2 / Jetson</span>
-            </div>
-            <div class="btn-row">
-              <a class="btn btn-primary btn-sm" href="/projects/deepgeo-mapper/">Read Case Study <span class="arrow">→</span></a>
-              <a class="btn btn-outline btn-sm" href="https://github.com/Chitti-alt/Mapping-algo" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-          </div>
-
-          <div class="project-visual" aria-label="Diagram of SuperPoint and LightGlue aerial mosaic stitching">
-            <svg viewBox="0 0 420 265" role="img" aria-label="Two overlapping aerial frames aligned with matched keypoints and seam line">
-              <!-- Frame A -->
-              <g transform="translate(36, 48) rotate(-5)">
-                <rect x="0" y="0" width="170" height="145" rx="8" fill="#131920" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4"/>
-                <rect x="10" y="10" width="150" height="125" rx="4" fill="#0d1318" stroke="#1e293b" stroke-width="1"/>
-                <text x="16" y="26" font-family="JetBrains Mono, monospace" font-size="9" fill="#38bdf8">FRAME t-1 · EXIF YAW</text>
-              </g>
-              <!-- Frame B -->
-              <g transform="translate(185, 56) rotate(3)">
-                <rect x="0" y="0" width="175" height="145" rx="8" fill="#16140f" fill-opacity="0.88" stroke="#f59e0b" stroke-opacity="0.65" stroke-width="1.4"/>
-                <rect x="10" y="10" width="155" height="125" rx="4" fill="#0f0e0c" stroke="#2f2618" stroke-width="1"/>
-                <text x="64" y="26" font-family="JetBrains Mono, monospace" font-size="9" fill="#f59e0b">FRAME t · DE-ROTATED</text>
-              </g>
-              <!-- Correspondence Lines (LightGlue) -->
-              <g stroke="#8bd0a0" stroke-width="1.3" stroke-opacity="0.8" class="svg-dash-flow">
-                <line x1="145" y1="92" x2="232" y2="96"/>
-                <line x1="158" y1="126" x2="246" y2="122"/>
-                <line x1="138" y1="158" x2="225" y2="152"/>
-                <line x1="168" y1="176" x2="255" y2="174"/>
-              </g>
-              <!-- DP Seam Line -->
-              <path d="M 196 42 C 186 85 208 118 192 156 C 180 185 201 206 198 220" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" class="svg-sweep"/>
-              <!-- SuperPoint Keypoints -->
-              <g>
-                <circle cx="145" cy="92" r="4" fill="#38bdf8" class="svg-pulse"/>
-                <circle cx="158" cy="126" r="4" fill="#38bdf8"/>
-                <circle cx="138" cy="158" r="4" fill="#38bdf8" class="svg-pulse"/>
-                <circle cx="168" cy="176" r="4" fill="#38bdf8"/>
-                <circle cx="232" cy="96" r="4" fill="#f59e0b" class="svg-pulse"/>
-                <circle cx="246" cy="122" r="4" fill="#f59e0b"/>
-                <circle cx="225" cy="152" r="4" fill="#f59e0b" class="svg-pulse"/>
-                <circle cx="255" cy="174" r="4" fill="#f59e0b"/>
-              </g>
-              <!-- Labels -->
-              <rect x="28" y="226" width="128" height="22" rx="11" fill="#12161a" stroke="#2a303c"/>
-              <text x="92" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#c8cdd4">MAX_KPTS = 1024</text>
-              <rect x="166" y="226" width="112" height="22" rx="11" fill="#1a1711" stroke="#f59e0b" stroke-opacity="0.45"/>
-              <text x="222" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#f59e0b">DP SEAM FINDER</text>
-              <rect x="288" y="226" width="104" height="22" rx="11" fill="#101a15" stroke="#8bd0a0" stroke-opacity="0.4"/>
-              <text x="340" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#8bd0a0">8-DOF H-MATRIX</text>
-            </svg>
-          </div>
-        </article>
-
-        <!-- Project 2: OptiRAG -->
+        <!-- 1. OptiRAG (Non-core AI first!) -->
         <article class="project-row reveal">
           <div>
             <div class="project-meta">
@@ -141,11 +68,11 @@
             </div>
             <h2 class="project-title">OptiRAG: Layout-Aware Document Intelligence &amp; Semantic Cache</h2>
             <p class="project-desc">
-              A Retrieval-Augmented Generation engine tailored for technical aerospace literature and telemetry PDFs. Uses vision-based layout chunking to keep equations and tables intact before indexing in ChromaDB, fronted by a semantic vector cache and asynchronous FastAPI backend.
+              A Retrieval-Augmented Generation engine tailored for technical engineering PDFs. Uses vision-based layout chunking to keep equations and tables intact before indexing in ChromaDB, fronted by a semantic vector cache and asynchronous FastAPI backend.
             </p>
             <div class="outcome-box">
               <span class="outcome-label">↳ Highlights:</span>
-              Preserves contiguous structures (e.g., velocity triangles &amp; data tables) via <code>unstructured</code>; intercepts repeat queries above <code>0.85</code> cosine similarity using <code>all-MiniLM-L6-v2</code> to bypass LLM calls.
+              Preserves contiguous mathematical structures and tables via <code>unstructured</code>; intercepts repeat queries above <code>0.85</code> cosine similarity using <code>all-MiniLM-L6-v2</code> to bypass LLM calls.
             </div>
             <div class="tag-row">
               <span class="tag">FastAPI</span>
@@ -162,44 +89,38 @@
 
           <div class="project-visual" aria-label="Diagram of OptiRAG layout chunking and semantic cache pipeline">
             <svg viewBox="0 0 420 265" role="img" aria-label="Technical PDF flowing through embeddings into semantic cache hit or LLM fallback">
-              <!-- PDF Node -->
-              <rect x="20" y="70" width="84" height="106" rx="8" fill="#12161a" stroke="#3a4048" stroke-width="1.4"/>
-              <text x="62" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#888888">TECH PDF</text>
+              <rect x="20" y="70" width="84" height="106" rx="8" fill="#0d1422" stroke="#334155" stroke-width="1.4"/>
+              <text x="62" y="88" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#8b9bb0">TECH PDF</text>
               <rect x="30" y="97" width="64" height="14" rx="2" fill="#1e293b"/>
-              <rect x="30" y="117" width="64" height="22" rx="3" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1"/>
-              <text x="62" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#f59e0b">EQ BLOCK</text>
-              <rect x="30" y="145" width="64" height="22" rx="3" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.5" stroke-width="1"/>
-              <text x="62" y="159" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#38bdf8">TABLE</text>
+              <rect x="30" y="117" width="64" height="22" rx="3" fill="#2dd4bf" fill-opacity="0.14" stroke="#2dd4bf" stroke-opacity="0.55" stroke-width="1"/>
+              <text x="62" y="131" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#2dd4bf">EQ BLOCK</text>
+              <rect x="30" y="145" width="64" height="22" rx="3" fill="#818cf8" fill-opacity="0.14" stroke="#818cf8" stroke-opacity="0.55" stroke-width="1"/>
+              <text x="62" y="159" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.2" fill="#c7d2fe">TABLE</text>
 
-              <!-- Flow Arrows -->
-              <line x1="104" y1="123" x2="146" y2="123" stroke="#555555" stroke-width="1.5" class="svg-dash-flow"/>
+              <line x1="104" y1="123" x2="146" y2="123" stroke="#64748b" stroke-width="1.5" class="svg-dash-flow"/>
 
-              <!-- Embedding Cache Hub -->
-              <circle cx="204" cy="123" r="46" fill="#12161a" stroke="#f59e0b" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="6 4"/>
-              <circle cx="204" cy="123" r="30" fill="#1a1711" stroke="#f59e0b" stroke-width="1.4" class="svg-pulse"/>
-              <text x="204" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#f2f4f6">SEMANTIC</text>
-              <text x="204" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#f59e0b">CACHE</text>
-              <text x="204" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#888888">cos(q, k) &gt; 0.85</text>
+              <circle cx="204" cy="123" r="46" fill="#0d1422" stroke="#2dd4bf" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="6 4"/>
+              <circle cx="204" cy="123" r="30" fill="#0d1f28" stroke="#2dd4bf" stroke-width="1.4" class="svg-pulse"/>
+              <text x="204" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#f8fafc">SEMANTIC</text>
+              <text x="204" y="132" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#2dd4bf">CACHE</text>
+              <text x="204" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#8b9bb0">cos(q, k) &gt; 0.85</text>
 
-              <!-- Hit Path (Top) -->
-              <path d="M 244 100 C 272 80 282 72 308 72" fill="none" stroke="#8bd0a0" stroke-width="1.8" class="svg-dash-flow"/>
-              <rect x="308" y="48" width="92" height="48" rx="8" fill="#101a15" stroke="#8bd0a0" stroke-opacity="0.55" stroke-width="1.3"/>
-              <text x="354" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#8bd0a0">CACHE HIT</text>
-              <text x="354" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#c8cdd4">Instant return</text>
+              <path d="M 244 100 C 272 80 282 72 308 72" fill="none" stroke="#34d399" stroke-width="1.8" class="svg-dash-flow"/>
+              <rect x="308" y="48" width="92" height="48" rx="8" fill="#0a1f1b" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.3"/>
+              <text x="354" y="69" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#34d399">CACHE HIT</text>
+              <text x="354" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#cbd5e1">Instant return</text>
 
-              <!-- Miss Path (Bottom) -->
-              <path d="M 244 146 C 272 166 282 174 308 174" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 4"/>
-              <rect x="308" y="150" width="92" height="48" rx="8" fill="#1a1711" stroke="#f59e0b" stroke-opacity="0.5" stroke-width="1.3"/>
-              <text x="354" y="171" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#f59e0b">LLM + RAG</text>
-              <text x="354" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#c8cdd4">Chroma → Gemini</text>
+              <path d="M 244 146 C 272 166 282 174 308 174" fill="none" stroke="#818cf8" stroke-width="1.6" stroke-dasharray="4 4"/>
+              <rect x="308" y="150" width="92" height="48" rx="8" fill="#14182e" stroke="#818cf8" stroke-opacity="0.55" stroke-width="1.3"/>
+              <text x="354" y="171" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600" fill="#a5b4fc">LLM + RAG</text>
+              <text x="354" y="185" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#cbd5e1">Chroma → Gemini</text>
 
-              <!-- Footer tag -->
-              <text x="210" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#666666">all-MiniLM-L6-v2 · FASTAPI ASYNC REST</text>
+              <text x="210" y="238" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#64748b">all-MiniLM-L6-v2 · FASTAPI ASYNC REST</text>
             </svg>
           </div>
         </article>
 
-        <!-- Project 3: Cointegrated Pairs Trading Pipeline -->
+        <!-- 2. Cointegrated Pairs Trading Pipeline -->
         <article class="project-row reveal">
           <div>
             <div class="project-meta">
@@ -230,34 +151,97 @@
 
           <div class="project-visual" aria-label="Diagram of rolling Z-score spread mean-reversion thresholds">
             <svg viewBox="0 0 420 265" role="img" aria-label="Conceptual rolling Z-score curve oscillating between +2 sigma short and -2 sigma long thresholds">
-              <!-- Axes -->
-              <line x1="42" y1="36" x2="42" y2="212" stroke="#333333" stroke-width="1"/>
-              <line x1="42" y1="212" x2="392" y2="212" stroke="#333333" stroke-width="1"/>
-              <!-- Threshold lines -->
-              <line x1="42" y1="68" x2="392" y2="68" stroke="#ef4444" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="5 5"/>
-              <text x="36" y="71" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#ef4444">+2σ</text>
-              <line x1="42" y1="124" x2="392" y2="124" stroke="#888888" stroke-opacity="0.55" stroke-width="1"/>
-              <text x="36" y="127" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#888888">0</text>
-              <line x1="42" y1="180" x2="392" y2="180" stroke="#8bd0a0" stroke-opacity="0.65" stroke-width="1.2" stroke-dasharray="5 5"/>
-              <text x="36" y="183" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#8bd0a0">-2σ</text>
-              <!-- Z-score curve (conceptual illustration) -->
-              <path d="M 46 130 C 68 122 80 48 104 52 C 128 56 144 134 170 132 C 194 130 206 196 232 192 C 258 188 274 108 296 116 C 318 124 334 52 356 58 C 370 62 380 96 390 118" fill="none" stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round"/>
-              <!-- Entry/Exit markers -->
-              <circle cx="104" cy="52" r="4.5" fill="#ef4444" class="svg-pulse"/>
-              <text x="104" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#ef4444">SHORT</text>
-              <circle cx="164" cy="124" r="3.5" fill="#f2f4f6"/>
-              <text x="164" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#c8cdd4">EXIT</text>
-              <circle cx="232" cy="192" r="4.5" fill="#8bd0a0" class="svg-pulse"/>
-              <text x="232" y="207" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#8bd0a0">LONG</text>
-              <circle cx="356" cy="58" r="4.5" fill="#ef4444" class="svg-pulse"/>
-              <text x="356" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#ef4444">SHORT</text>
-              <!-- Caption -->
-              <text x="217" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#666666">ILLUSTRATIVE Z-SCORE SPREAD · SIGNALS.SHIFT(1)</text>
+              <line x1="42" y1="36" x2="42" y2="212" stroke="#334155" stroke-width="1"/>
+              <line x1="42" y1="212" x2="392" y2="212" stroke="#334155" stroke-width="1"/>
+              <line x1="42" y1="68" x2="392" y2="68" stroke="#fb7185" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="5 5"/>
+              <text x="36" y="71" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#fb7185">+2σ</text>
+              <line x1="42" y1="124" x2="392" y2="124" stroke="#64748b" stroke-opacity="0.55" stroke-width="1"/>
+              <text x="36" y="127" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#8b9bb0">0</text>
+              <line x1="42" y1="180" x2="392" y2="180" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.2" stroke-dasharray="5 5"/>
+              <text x="36" y="183" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#34d399">-2σ</text>
+              <path d="M 46 130 C 68 122 80 48 104 52 C 128 56 144 134 170 132 C 194 130 206 196 232 192 C 258 188 274 108 296 116 C 318 124 334 52 356 58 C 370 62 380 96 390 118" fill="none" stroke="#2dd4bf" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="104" cy="52" r="4.5" fill="#fb7185" class="svg-pulse"/>
+              <text x="104" y="40" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#fb7185">SHORT</text>
+              <circle cx="164" cy="124" r="3.5" fill="#f8fafc"/>
+              <text x="164" y="112" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#cbd5e1">EXIT</text>
+              <circle cx="232" cy="192" r="4.5" fill="#34d399" class="svg-pulse"/>
+              <text x="232" y="207" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#34d399">LONG</text>
+              <circle cx="356" cy="58" r="4.5" fill="#fb7185" class="svg-pulse"/>
+              <text x="356" y="44" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" fill="#fb7185">SHORT</text>
+              <text x="217" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.2" fill="#64748b">ILLUSTRATIVE Z-SCORE SPREAD · SIGNALS.SHIFT(1)</text>
             </svg>
           </div>
         </article>
 
-        <!-- Project 4: NLP Support System -->
+        <!-- 3. DeepGeo-Mapper (CV / Edge Software) -->
+        <article class="project-row reveal">
+          <div>
+            <div class="project-meta">
+              <span class="project-meta-cat">Computer Vision · Edge Software</span>
+              <span class="project-meta-sep">—</span>
+              <span class="project-meta-repo">Chitti-alt/Mapping-algo</span>
+            </div>
+            <h2 class="project-title">DeepGeo-Mapper: Real-Time Image Stitcher</h2>
+            <p class="project-desc">
+              A self-contained, single-file computer vision stitching pipeline built for real-time image streams on NVIDIA Jetson and ROS 2. Pairs deep feature extraction (<code>SuperPoint</code>) and matching (<code>LightGlue</code>) with OpenCV detail seam blending.
+            </p>
+            <div class="outcome-box">
+              <span class="outcome-label">↳ Highlights:</span>
+              Live directory watcher with <code>300s</code> idle-timeout autosave, EXIF/<code>poses.csv</code> yaw de-rotation, ICM &amp; CLAHE illumination compensation, and multi-mode deghosting (<code>seam</code>, <code>multiband</code>, <code>feather</code>).
+            </div>
+            <div class="tag-row">
+              <span class="tag">PyTorch 2.8</span>
+              <span class="tag">SuperPoint</span>
+              <span class="tag">LightGlue</span>
+              <span class="tag">OpenCV 4.13</span>
+              <span class="tag">Jetson / ROS 2</span>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn-primary btn-sm" href="/projects/deepgeo-mapper/">Read Case Study <span class="arrow">→</span></a>
+              <a class="btn btn-outline btn-sm" href="https://github.com/Chitti-alt/Mapping-algo" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+
+          <div class="project-visual" aria-label="Diagram of SuperPoint and LightGlue image stitching">
+            <svg viewBox="0 0 420 265" role="img" aria-label="Two overlapping frames aligned with matched keypoints and seam line">
+              <g transform="translate(36, 48) rotate(-5)">
+                <rect x="0" y="0" width="170" height="145" rx="8" fill="#0d1828" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4"/>
+                <rect x="10" y="10" width="150" height="125" rx="4" fill="#08101c" stroke="#1e293b" stroke-width="1"/>
+                <text x="16" y="26" font-family="JetBrains Mono, monospace" font-size="9" fill="#38bdf8">FRAME t-1 · EXIF YAW</text>
+              </g>
+              <g transform="translate(185, 56) rotate(3)">
+                <rect x="0" y="0" width="175" height="145" rx="8" fill="#13162a" fill-opacity="0.9" stroke="#818cf8" stroke-opacity="0.65" stroke-width="1.4"/>
+                <rect x="10" y="10" width="155" height="125" rx="4" fill="#0b0e1d" stroke="#283052" stroke-width="1"/>
+                <text x="64" y="26" font-family="JetBrains Mono, monospace" font-size="9" fill="#a5b4fc">FRAME t · DE-ROTATED</text>
+              </g>
+              <g stroke="#34d399" stroke-width="1.3" stroke-opacity="0.82" class="svg-dash-flow">
+                <line x1="145" y1="92" x2="232" y2="96"/>
+                <line x1="158" y1="126" x2="246" y2="122"/>
+                <line x1="138" y1="158" x2="225" y2="152"/>
+                <line x1="168" y1="176" x2="255" y2="174"/>
+              </g>
+              <path d="M 196 42 C 186 85 208 118 192 156 C 180 185 201 206 198 220" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-linecap="round" class="svg-sweep"/>
+              <g>
+                <circle cx="145" cy="92" r="4" fill="#38bdf8" class="svg-pulse"/>
+                <circle cx="158" cy="126" r="4" fill="#38bdf8"/>
+                <circle cx="138" cy="158" r="4" fill="#38bdf8" class="svg-pulse"/>
+                <circle cx="168" cy="176" r="4" fill="#38bdf8"/>
+                <circle cx="232" cy="96" r="4" fill="#818cf8" class="svg-pulse"/>
+                <circle cx="246" cy="122" r="4" fill="#818cf8"/>
+                <circle cx="225" cy="152" r="4" fill="#818cf8" class="svg-pulse"/>
+                <circle cx="255" cy="174" r="4" fill="#818cf8"/>
+              </g>
+              <rect x="28" y="226" width="128" height="22" rx="11" fill="#0d1422" stroke="#243248"/>
+              <text x="92" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#cbd5e1">MAX_KPTS = 1024</text>
+              <rect x="166" y="226" width="112" height="22" rx="11" fill="#0d1f28" stroke="#2dd4bf" stroke-opacity="0.45"/>
+              <text x="222" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#2dd4bf">DP SEAM FINDER</text>
+              <rect x="288" y="226" width="104" height="22" rx="11" fill="#0a1f1b" stroke="#34d399" stroke-opacity="0.4"/>
+              <text x="340" y="240" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#34d399">8-DOF H-MATRIX</text>
+            </svg>
+          </div>
+        </article>
+
+        <!-- 4. NLP Support System -->
         <article class="project-row reveal" style="border-bottom: 0;">
           <div>
             <div class="project-meta">
@@ -288,46 +272,40 @@
 
           <div class="project-visual" aria-label="Diagram of LinearSVC ticket classification clusters">
             <svg viewBox="0 0 420 265" role="img" aria-label="Scatter clusters representing Billing, Tech, and Product ticket classification with linear hyperplanes">
-              <!-- Decision planes -->
-              <line x1="70" y1="210" x2="290" y2="38" stroke="#f59e0b" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <line x1="168" y1="36" x2="335" y2="210" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <!-- Billing cluster (Amber) -->
-              <g fill="#f59e0b">
-                <circle cx="96" cy="90" r="4" fill-opacity="0.85"/>
-                <circle cx="118" cy="108" r="3.5" fill-opacity="0.7"/>
-                <circle cx="84" cy="126" r="4.2" fill-opacity="0.85"/>
-                <circle cx="132" cy="82" r="3.2" fill-opacity="0.65"/>
-                <circle cx="108" cy="144" r="3.5" fill-opacity="0.7"/>
-                <text x="104" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#f59e0b">BILLING</text>
+              <line x1="70" y1="210" x2="290" y2="38" stroke="#2dd4bf" stroke-opacity="0.65" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <line x1="168" y1="36" x2="335" y2="210" stroke="#818cf8" stroke-opacity="0.6" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <g fill="#2dd4bf">
+                <circle cx="96" cy="90" r="4" fill-opacity="0.9"/>
+                <circle cx="118" cy="108" r="3.5" fill-opacity="0.72"/>
+                <circle cx="84" cy="126" r="4.2" fill-opacity="0.9"/>
+                <circle cx="132" cy="82" r="3.2" fill-opacity="0.68"/>
+                <circle cx="108" cy="144" r="3.5" fill-opacity="0.72"/>
+                <text x="104" y="64" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#2dd4bf">BILLING</text>
               </g>
-              <!-- Tech cluster (Cyan) -->
               <g fill="#38bdf8">
-                <circle cx="294" cy="90" r="4" fill-opacity="0.85"/>
-                <circle cx="316" cy="112" r="3.5" fill-opacity="0.7"/>
-                <circle cx="272" cy="108" r="3.6" fill-opacity="0.8"/>
-                <circle cx="328" cy="78" r="3.2" fill-opacity="0.65"/>
-                <circle cx="304" cy="134" r="4" fill-opacity="0.85"/>
+                <circle cx="294" cy="90" r="4" fill-opacity="0.9"/>
+                <circle cx="316" cy="112" r="3.5" fill-opacity="0.72"/>
+                <circle cx="272" cy="108" r="3.6" fill-opacity="0.82"/>
+                <circle cx="328" cy="78" r="3.2" fill-opacity="0.68"/>
+                <circle cx="304" cy="134" r="4" fill-opacity="0.9"/>
                 <text x="305" y="62" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#38bdf8">TECH ISSUES</text>
               </g>
-              <!-- Product cluster (Mint) -->
-              <g fill="#8bd0a0">
-                <circle cx="192" cy="176" r="4.2" fill-opacity="0.85"/>
+              <g fill="#818cf8">
+                <circle cx="192" cy="176" r="4.2" fill-opacity="0.9"/>
                 <circle cx="216" cy="192" r="3.5" fill-opacity="0.75"/>
-                <circle cx="238" cy="174" r="3.8" fill-opacity="0.8"/>
-                <circle cx="176" cy="198" r="3.2" fill-opacity="0.65"/>
-                <circle cx="212" cy="160" r="3.6" fill-opacity="0.7"/>
-                <text x="210" y="216" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#8bd0a0">PRODUCT INQUIRY</text>
+                <circle cx="238" cy="174" r="3.8" fill-opacity="0.82"/>
+                <circle cx="176" cy="198" r="3.2" fill-opacity="0.68"/>
+                <circle cx="212" cy="160" r="3.6" fill-opacity="0.72"/>
+                <text x="210" y="216" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#a5b4fc">PRODUCT INQUIRY</text>
               </g>
-              <!-- Accuracy badge -->
-              <rect x="148" y="230" width="124" height="22" rx="11" fill="#101a15" stroke="#8bd0a0" stroke-opacity="0.45"/>
-              <text x="210" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#8bd0a0">&gt;90% SYNTHETIC ACC</text>
+              <rect x="148" y="230" width="124" height="22" rx="11" fill="#0a1f1b" stroke="#34d399" stroke-opacity="0.45"/>
+              <text x="210" y="244" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" fill="#34d399">&gt;90% SYNTHETIC ACC</text>
             </svg>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- Systems & Algorithms Section -->
     <section class="section" style="border-top: 1px solid var(--border-soft);">
       <div class="container">
         <div class="section-header reveal">
@@ -387,26 +365,26 @@
           <article class="system-card is-hidden" data-extra>
             <div class="system-card-top">
               <span>Forage · Software Eng</span>
-              <span>Fork</span>
+              <span>Java · Fork</span>
             </div>
             <h3 class="system-card-title">Wells Fargo Software Dev Scaffold</h3>
             <p class="system-card-desc">
               Project scaffold for Task 2 of the Wells Fargo Software Development Forage virtual engineering program.
             </p>
-            <div class="system-card-stack">Software Engineering · Forked Repository</div>
+            <div class="system-card-stack">Java · Software Engineering · Forked Repository</div>
             <a class="system-card-link" href="https://github.com/Chitti-alt/wells-fargo" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </article>
 
           <article class="system-card is-hidden" data-extra>
             <div class="system-card-top">
               <span>Deep Learning · Transformers</span>
-              <span>Fork</span>
+              <span>Python · Fork</span>
             </div>
             <h3 class="system-card-title">Nano-GPT Customizations</h3>
             <p class="system-card-desc">
               Hands-on sandbox repository exploring transformer internals and custom modifications built on top of Nano-GPT.
             </p>
-            <div class="system-card-stack">PyTorch · Transformers · Forked Repository</div>
+            <div class="system-card-stack">Python · PyTorch · Transformers · Forked Repository</div>
             <a class="system-card-link" href="https://github.com/Chitti-alt/Nano-GPT-testing" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           </article>
         </div>
@@ -423,13 +401,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <p class="footer-name">Chitharth J</p>
+        <p class="footer-name">Chitharth Jeevachithan</p>
         <p class="footer-sub">IIT Madras · Chennai, India</p>
         <a class="footer-email" href="mailto:ae23b044@smail.iitm.ac.in">ae23b044@smail.iitm.ac.in</a>
       </div>
       <div class="footer-links">
         <a href="https://github.com/Chitti-alt" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://www.linkedin.com/in/chitharth-j-53996a305/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/experience/">Experience</a>
         <a href="/domains/">Domains</a>
         <a href="/about/">About</a>
       </div>

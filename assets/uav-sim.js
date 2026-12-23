@@ -1,5 +1,5 @@
-/* Interactive Hero Canvas — Autonomous UAV Photogrammetry & SuperPoint/LightGlue Simulation
-   Click anywhere inside the viewport to place a new survey waypoint. */
+/* Interactive Hero Canvas — Computer Vision Feature Matching & Vector Attention Sim
+   Click anywhere inside the viewport to retarget the scanning query reticle. */
 (() => {
   const canvas = document.getElementById("uav-sim-canvas");
   if (!canvas) return;
@@ -14,47 +14,45 @@
   let h = 0;
   let dpr = 1;
 
-  // World features representing terrain keypoints (normalized 0..1)
+  // Embedded visual feature descriptors (normalized 0..1)
   const features = [];
-  for (let i = 0; i < 42; i++) {
+  for (let i = 0; i < 44; i++) {
+    const r = Math.random();
     features.push({
       nx: 0.08 + Math.random() * 0.84,
-      ny: 0.1 + Math.random() * 0.8,
-      kind: Math.random() > 0.35 ? "cyan" : "amber",
+      ny: 0.1 + Math.random() * 0.78,
+      kind: r < 0.45 ? "teal" : r < 0.8 ? "indigo" : "sky",
       pulse: Math.random() * Math.PI * 2,
-      score: 0.55 + Math.random() * 0.45,
     });
   }
 
-  // UAV state (normalized coordinates)
-  const uav = {
+  // Active CV reticle / tracker state
+  const tracker = {
     x: 0.25,
-    y: 0.68,
+    y: 0.66,
     vx: 0,
     vy: 0,
-    heading: -0.4,
-    angle: 0,
+    heading: -0.35,
   };
 
-  // Waypoint queue (default figure-eight survey route)
   const route = [
-    { x: 0.24, y: 0.3 },
-    { x: 0.74, y: 0.27 },
-    { x: 0.77, y: 0.71 },
-    { x: 0.26, y: 0.73 },
+    { x: 0.24, y: 0.28 },
+    { x: 0.74, y: 0.26 },
+    { x: 0.76, y: 0.7 },
+    { x: 0.26, y: 0.72 },
   ];
   let routeIdx = 0;
   let customTarget = null;
   let trail = [];
   let keyframes = [];
   let lastKeyframeTime = 0;
-  let t0 = performance.now();
+  const t0 = performance.now();
 
   function resize() {
     const rect = canvas.getBoundingClientRect();
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = Math.max(rect.width, 280);
-    h = Math.max(rect.height, 220);
+    w = Math.max(rect.width, 260);
+    h = Math.max(rect.height, 210);
     canvas.width = Math.floor(w * dpr);
     canvas.height = Math.floor(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -63,29 +61,29 @@
   function setTargetFromPointer(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
     const nx = Math.min(Math.max((clientX - rect.left) / rect.width, 0.1), 0.9);
-    const ny = Math.min(Math.max((clientY - rect.top) / rect.height, 0.12), 0.88);
-    customTarget = { x: nx, y: ny, life: 1 };
+    const ny = Math.min(Math.max((clientY - rect.top) / rect.height, 0.12), 0.86);
+    customTarget = { x: nx, y: ny };
   }
 
   canvas.addEventListener("pointerdown", (e) => setTargetFromPointer(e.clientX, e.clientY));
 
   function update(dt, elapsed) {
     const target = customTarget || route[routeIdx];
-    const dx = target.x - uav.x;
-    const dy = target.y - uav.y;
+    const dx = target.x - tracker.x;
+    const dy = target.y - tracker.y;
     const dist = Math.hypot(dx, dy);
 
     const maxSpeed = 0.145;
     const desiredVx = dist > 0.001 ? (dx / dist) * Math.min(maxSpeed, dist * 1.35) : 0;
     const desiredVy = dist > 0.001 ? (dy / dist) * Math.min(maxSpeed, dist * 1.35) : 0;
 
-    uav.vx += (desiredVx - uav.vx) * Math.min(dt * 4.5, 1);
-    uav.vy += (desiredVy - uav.vy) * Math.min(dt * 4.5, 1);
-    uav.x += uav.vx * dt;
-    uav.y += uav.vy * dt;
+    tracker.vx += (desiredVx - tracker.vx) * Math.min(dt * 4.5, 1);
+    tracker.vy += (desiredVy - tracker.vy) * Math.min(dt * 4.5, 1);
+    tracker.x += tracker.vx * dt;
+    tracker.y += tracker.vy * dt;
 
-    if (Math.hypot(uav.vx, uav.vy) > 0.01) {
-      uav.heading = Math.atan2(uav.vy, uav.vx);
+    if (Math.hypot(tracker.vx, tracker.vy) > 0.01) {
+      tracker.heading = Math.atan2(tracker.vy, tracker.vx);
     }
 
     if (dist < 0.035) {
@@ -96,38 +94,33 @@
       }
     }
 
-    trail.push({ x: uav.x, y: uav.y });
-    if (trail.length > 70) trail.shift();
+    trail.push({ x: tracker.x, y: tracker.y });
+    if (trail.length > 68) trail.shift();
 
-    if (elapsed - lastKeyframeTime > 1.1) {
+    if (elapsed - lastKeyframeTime > 1.15) {
       lastKeyframeTime = elapsed;
       const nearby = features
-        .filter((f) => Math.hypot((f.nx - uav.x) * w, (f.ny - uav.y) * h) < Math.min(w, h) * 0.25)
-        .slice(0, 8);
-      keyframes.push({ x: uav.x, y: uav.y, heading: uav.heading, pts: nearby, born: elapsed });
+        .filter((f) => Math.hypot((f.nx - tracker.x) * w, (f.ny - tracker.y) * h) < Math.min(w, h) * 0.25)
+        .slice(0, 9);
+      keyframes.push({ x: tracker.x, y: tracker.y, heading: tracker.heading, pts: nearby, born: elapsed });
       if (keyframes.length > 4) keyframes.shift();
     }
   }
 
-  function drawGrid() {
-    const step = 36;
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.035)";
-    ctx.lineWidth = 1;
-    ctx.beginPath();
+  function drawDotBackdrop() {
+    const step = 28;
+    ctx.fillStyle = "rgba(148, 163, 184, 0.11)";
     for (let x = step; x < w; x += step) {
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, h);
+      for (let y = step; y < h; y += step) {
+        ctx.fillRect(x, y, 1.4, 1.4);
+      }
     }
-    for (let y = step; y < h; y += step) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-    }
-    ctx.stroke();
 
-    // Subtle crosshair corner markers
-    ctx.strokeStyle = "rgba(245, 158, 11, 0.22)";
+    // Subtle corner viewport brackets
+    ctx.strokeStyle = "rgba(45, 212, 191, 0.35)";
+    ctx.lineWidth = 1.2;
     const m = 12;
-    const c = 10;
+    const c = 11;
     const corners = [
       [m, m, 1, 1],
       [w - m, m, -1, 1],
@@ -143,29 +136,28 @@
     ctx.stroke();
   }
 
-  function drawKeyframesAndMatches(elapsed) {
-    const tileW = Math.min(w, h) * 0.28;
-    const tileH = tileW * 0.72;
+  function drawFeaturesAndMatches(elapsed) {
+    const fovR = Math.min(w, h) * 0.25;
+    const patchW = Math.min(w, h) * 0.28;
+    const patchH = patchW * 0.72;
 
-    // Stitched orthomosaic footprint tiles
+    // Registered feature patch frames
     for (const kf of keyframes) {
       const age = elapsed - kf.born;
       const alpha = Math.max(0.08, 0.26 - age * 0.045);
       ctx.save();
       ctx.translate(kf.x * w, kf.y * h);
-      ctx.rotate(kf.heading * 0.15);
-      ctx.fillStyle = `rgba(245, 158, 11, ${alpha * 0.16})`;
-      ctx.strokeStyle = `rgba(245, 158, 11, ${alpha * 0.85})`;
+      ctx.rotate(kf.heading * 0.12);
+      ctx.fillStyle = `rgba(45, 212, 191, ${alpha * 0.18})`;
+      ctx.strokeStyle = `rgba(129, 140, 248, ${alpha * 0.9})`;
       ctx.lineWidth = 1;
-      ctx.fillRect(-tileW / 2, -tileH / 2, tileW, tileH);
-      ctx.strokeRect(-tileW / 2, -tileH / 2, tileW, tileH);
+      ctx.fillRect(-patchW / 2, -patchH / 2, patchW, patchH);
+      ctx.strokeRect(-patchW / 2, -patchH / 2, patchW, patchH);
       ctx.restore();
     }
 
-    // Active LightGlue correspondence arcs between current frame & last keyframe
-    const fovR = Math.min(w, h) * 0.24;
     const activePts = features.filter(
-      (f) => Math.hypot((f.nx - uav.x) * w, (f.ny - uav.y) * h) < fovR
+      (f) => Math.hypot((f.nx - tracker.x) * w, (f.ny - tracker.y) * h) < fovR
     );
 
     const lastKf = keyframes[keyframes.length - 1];
@@ -179,7 +171,7 @@
         const py = p.ny * h;
         const kx = lastKf.x * w;
         const ky = lastKf.y * h;
-        ctx.strokeStyle = "rgba(139, 208, 160, 0.34)";
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.36)";
         ctx.setLineDash([3, 3]);
         ctx.beginPath();
         ctx.moveTo(kx, ky);
@@ -189,29 +181,51 @@
       ctx.setLineDash([]);
     }
 
-    // Render terrain SuperPoint nodes
+    // Weak pairwise neighbor edges inside active window
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+    ctx.lineWidth = 0.8;
+    for (let i = 0; i < activePts.length; i++) {
+      for (let j = i + 1; j < activePts.length; j++) {
+        const d = Math.hypot((activePts[i].nx - activePts[j].nx) * w, (activePts[i].ny - activePts[j].ny) * h);
+        if (d < 68) {
+          ctx.beginPath();
+          ctx.moveTo(activePts[i].nx * w, activePts[i].ny * h);
+          ctx.lineTo(activePts[j].nx * w, activePts[j].ny * h);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Feature keypoints
     for (const f of features) {
       const fx = f.nx * w;
       const fy = f.ny * h;
-      const inView = Math.hypot(fx - uav.x * w, fy - uav.y * h) < fovR;
-      const pulse = 0.7 + 0.3 * Math.sin(elapsed * 2.5 + f.pulse);
+      const inView = Math.hypot(fx - tracker.x * w, fy - tracker.y * h) < fovR;
+      const pulse = 0.72 + 0.28 * Math.sin(elapsed * 2.5 + f.pulse);
+
+      const core =
+        f.kind === "teal" ? "#2dd4bf" : f.kind === "indigo" ? "#818cf8" : "#38bdf8";
+      const glow =
+        f.kind === "teal"
+          ? "rgba(45, 212, 191, 0.22)"
+          : f.kind === "indigo"
+          ? "rgba(129, 140, 248, 0.22)"
+          : "rgba(56, 189, 248, 0.22)";
 
       if (inView) {
-        ctx.fillStyle =
-          f.kind === "cyan" ? "rgba(56, 189, 248, 0.22)" : "rgba(245, 158, 11, 0.22)";
+        ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(fx, fy, 8 * pulse, 0, Math.PI * 2);
+        ctx.arc(fx, fy, 8.5 * pulse, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = f.kind === "cyan" ? "#38bdf8" : "#f59e0b";
+        ctx.fillStyle = core;
         ctx.beginPath();
-        ctx.arc(fx, fy, 2.8, 0, Math.PI * 2);
+        ctx.arc(fx, fy, 2.9, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        ctx.fillStyle =
-          f.kind === "cyan" ? "rgba(56, 189, 248, 0.24)" : "rgba(239, 68, 68, 0.22)";
+        ctx.fillStyle = glow;
         ctx.beginPath();
-        ctx.arc(fx, fy, 2.2, 0, Math.PI * 2);
+        ctx.arc(fx, fy, 2.3, 0, Math.PI * 2);
         ctx.fill();
       }
     }
@@ -219,23 +233,18 @@
     return { kpts: activePts.length, matches: matchCount };
   }
 
-  function drawPlannedPathAndTarget(elapsed) {
+  function drawPathAndTarget(elapsed) {
     const target = customTarget || route[routeIdx];
-    const ux = uav.x * w;
-    const uy = uav.y * h;
+    const ux = tracker.x * w;
+    const uy = tracker.y * h;
     const tx = target.x * w;
     const ty = target.y * h;
 
-    // Flight trail
     if (trail.length > 2) {
-      const grad = ctx.createLinearGradient(
-        trail[0].x * w,
-        trail[0].y * h,
-        ux,
-        uy
-      );
-      grad.addColorStop(0, "rgba(245, 158, 11, 0)");
-      grad.addColorStop(1, "rgba(245, 158, 11, 0.85)");
+      const grad = ctx.createLinearGradient(trail[0].x * w, trail[0].y * h, ux, uy);
+      grad.addColorStop(0, "rgba(129, 140, 248, 0)");
+      grad.addColorStop(0.55, "rgba(56, 189, 248, 0.45)");
+      grad.addColorStop(1, "rgba(45, 212, 191, 0.92)");
       ctx.strokeStyle = grad;
       ctx.lineWidth = 2;
       ctx.lineCap = "round";
@@ -247,9 +256,8 @@
       ctx.stroke();
     }
 
-    // Dashed path to active waypoint
-    ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
-    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = "rgba(226, 232, 240, 0.35)";
+    ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
     ctx.moveTo(ux, uy);
@@ -257,92 +265,69 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Target beacon ring
-    const ringR = 11 + Math.sin(elapsed * 4) * 2.5;
-    ctx.strokeStyle = customTarget ? "#38bdf8" : "#f59e0b";
+    const ringR = 11 + Math.sin(elapsed * 4) * 2.4;
+    ctx.strokeStyle = customTarget ? "#818cf8" : "#2dd4bf";
     ctx.lineWidth = 1.4;
     ctx.beginPath();
     ctx.arc(tx, ty, ringR, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.fillStyle = customTarget ? "#38bdf8" : "#f59e0b";
+    ctx.fillStyle = customTarget ? "#818cf8" : "#2dd4bf";
     ctx.beginPath();
     ctx.arc(tx, ty, 3, 0, Math.PI * 2);
     ctx.fill();
   }
 
-  function drawUav(elapsed, stats) {
-    const ux = uav.x * w;
-    const uy = uav.y * h;
-    const fovR = Math.min(w, h) * 0.24;
+  function drawReticle(elapsed, stats) {
+    const ux = tracker.x * w;
+    const uy = tracker.y * h;
+    const fovR = Math.min(w, h) * 0.25;
 
-    // Camera nadir scan cone
     const scanGrad = ctx.createRadialGradient(ux, uy, 4, ux, uy, fovR);
-    scanGrad.addColorStop(0, "rgba(245, 158, 11, 0.16)");
-    scanGrad.addColorStop(0.7, "rgba(56, 189, 248, 0.05)");
-    scanGrad.addColorStop(1, "rgba(56, 189, 248, 0)");
+    scanGrad.addColorStop(0, "rgba(45, 212, 191, 0.16)");
+    scanGrad.addColorStop(0.65, "rgba(129, 140, 248, 0.06)");
+    scanGrad.addColorStop(1, "rgba(129, 140, 248, 0)");
     ctx.fillStyle = scanGrad;
     ctx.beginPath();
     ctx.arc(ux, uy, fovR, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.strokeStyle = "rgba(245, 158, 11, 0.22)";
+    ctx.strokeStyle = "rgba(45, 212, 191, 0.3)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.arc(ux, uy, fovR, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Quadrotor silhouette
-    ctx.save();
-    ctx.translate(ux, uy);
-    ctx.rotate(uav.heading);
-
-    ctx.strokeStyle = "#f2f4f6";
-    ctx.lineWidth = 1.8;
-    const arm = 10;
-    const angles = [Math.PI * 0.25, Math.PI * 0.75, -Math.PI * 0.25, -Math.PI * 0.75];
-    for (const a of angles) {
-      const rx = Math.cos(a) * arm;
-      const ry = Math.sin(a) * arm;
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(rx, ry);
-      ctx.stroke();
-
-      ctx.strokeStyle = "rgba(245, 158, 11, 0.85)";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(rx, ry, 4.2, elapsed * 6, elapsed * 6 + Math.PI * 1.4);
-      ctx.stroke();
-      ctx.strokeStyle = "#f2f4f6";
-      ctx.lineWidth = 1.8;
-    }
-
-    // Center chassis dot (crimson beacon like reference)
-    ctx.fillStyle = "#ef4444";
-    ctx.beginPath();
-    ctx.arc(0, 0, 4.2, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = "#fca5a5";
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    // Forward nose vector
-    ctx.strokeStyle = "#f59e0b";
+    // Rotating CV scanner arc
+    ctx.strokeStyle = "rgba(56, 189, 248, 0.72)";
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.moveTo(4, 0);
-    ctx.lineTo(14, 0);
+    ctx.arc(ux, uy, fovR * 0.42, elapsed * 1.4, elapsed * 1.4 + Math.PI * 0.65);
+    ctx.stroke();
+
+    // Center diamond node
+    ctx.save();
+    ctx.translate(ux, uy);
+    ctx.rotate(tracker.heading);
+    ctx.fillStyle = "#2dd4bf";
+    ctx.beginPath();
+    ctx.moveTo(9, 0);
+    ctx.lineTo(0, -6);
+    ctx.lineTo(-7, 0);
+    ctx.lineTo(0, 6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#f8fafc";
+    ctx.lineWidth = 1.2;
     ctx.stroke();
     ctx.restore();
 
-    // Floating micro-telemetry near UAV
-    const hdgDeg = (((uav.heading * 180) / Math.PI + 360) % 360).toFixed(0).padStart(3, "0");
+    const hdgDeg = (((tracker.heading * 180) / Math.PI + 360) % 360).toFixed(0).padStart(3, "0");
     ctx.font = '10px "JetBrains Mono", monospace';
-    ctx.fillStyle = "rgba(209, 213, 219, 0.82)";
-    const labelX = ux > w * 0.7 ? ux - 96 : ux + 18;
+    ctx.fillStyle = "rgba(226, 232, 240, 0.85)";
+    const labelX = ux > w * 0.68 ? ux - 94 : ux + 18;
     const labelY = uy < 36 ? uy + 24 : uy - 12;
-    ctx.fillText(`hdg:${hdgDeg}°`, labelX, labelY);
-    ctx.fillStyle = "rgba(139, 208, 160, 0.85)";
+    ctx.fillText(`vec:${hdgDeg}°`, labelX, labelY);
+    ctx.fillStyle = "rgba(52, 211, 153, 0.9)";
     ctx.fillText(`match:${stats.matches}/${stats.kpts}`, labelX, labelY + 13);
 
     if (telemetryKpts) telemetryKpts.textContent = String(stats.kpts);
@@ -359,21 +344,20 @@
     update(dt, elapsed);
 
     ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = "#0b0e12";
+    ctx.fillStyle = "#080d16";
     ctx.fillRect(0, 0, w, h);
 
-    drawGrid();
-    const stats = drawKeyframesAndMatches(elapsed);
-    drawPlannedPathAndTarget(elapsed);
-    drawUav(elapsed, stats);
+    drawDotBackdrop();
+    const stats = drawFeaturesAndMatches(elapsed);
+    drawPathAndTarget(elapsed);
+    drawReticle(elapsed, stats);
 
-    // Subtle footer watermark inside canvas
     ctx.font = w < 380 ? '8.5px "JetBrains Mono", monospace' : '9.5px "JetBrains Mono", monospace';
-    ctx.fillStyle = "rgba(136, 136, 136, 0.48)";
+    ctx.fillStyle = "rgba(148, 163, 184, 0.55)";
     const caption =
       w < 380
-        ? "DEEPGEO-MAPPER · CLICK TO RETARGET"
-        : "DEEPGEO-MAPPER · SUPERPOINT + LIGHTGLUE SIM (CLICK TO RETARGET)";
+        ? "CV FEATURE GRAPH · CLICK TO RETARGET"
+        : "SUPERPOINT + LIGHTGLUE CV SIM · CLICK TO RETARGET";
     ctx.fillText(caption, 12, h - 12);
 
     window.requestAnimationFrame(frame);

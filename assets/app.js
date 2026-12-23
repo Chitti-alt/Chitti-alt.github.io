@@ -1,4 +1,4 @@
-/* Shared UI interactions: Mobile drawer, Domain Map graph, Expandable Systems grid, Reveals, Email copy */
+/* Shared UI interactions: Mobile drawer, Domain Map graph (AI/Software-first), Expandable Systems grid, Reveals, Email copy */
 (() => {
   // 1. Mobile Navigation Drawer
   const menuBtn = document.querySelector("[data-menu-toggle]");
@@ -29,7 +29,7 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     revealEls.forEach((el) => io.observe(el));
   }
@@ -53,7 +53,6 @@
     el.addEventListener("click", async (e) => {
       const email = el.getAttribute("data-copy-email");
       if (!email) return;
-      // Allow mailto navigation while also copying cleanly on desktop clicks with modifier or pure copy buttons
       if (el.tagName === "BUTTON") {
         e.preventDefault();
         try {
@@ -81,7 +80,7 @@
     });
   }
 
-  // 5. Interactive Research & Engineering Domain Map (Homepage)
+  // 5. Interactive AI / Software Engineering Map (Homepage — Non-core first)
   const mapStage = document.querySelector("[data-map-stage]");
   if (mapStage) {
     const svg = mapStage.querySelector(".map-edges");
@@ -89,85 +88,88 @@
     const readout = document.querySelector("[data-map-readout]");
 
     const DOMAIN_DATA = {
-      ml: {
-        label: "Machine Learning",
-        edges: ["cv", "rag", "nlp", "quant", "modeling"],
+      ai: {
+        label: "AI Engineering",
+        edges: ["rag", "cv", "nlp", "quant", "cp"],
         projects: [
+          { name: "OptiRAG Semantic Cache", href: "/projects/optirag/" },
           { name: "DeepGeo-Mapper", href: "/projects/deepgeo-mapper/" },
-          { name: "OptiRAG", href: "/projects/optirag/" },
           { name: "NLP Support System", href: "/projects/nlp-support-system/" },
+          { name: "Nano-GPT Customizations", href: "https://github.com/Chitti-alt/Nano-GPT-testing" },
+        ],
+      },
+      rag: {
+        label: "LLM & RAG Systems",
+        edges: ["ai", "nlp", "api", "cv"],
+        projects: [
+          { name: "OptiRAG (ChromaDB + FastAPI)", href: "/projects/optirag/" },
           { name: "Nano-GPT Customizations", href: "https://github.com/Chitti-alt/Nano-GPT-testing" },
         ],
       },
       cv: {
         label: "Computer Vision",
-        edges: ["ml", "uav", "matching", "rag"],
+        edges: ["ai", "rag", "matching", "edge"],
         projects: [
-          { name: "DeepGeo-Mapper", href: "/projects/deepgeo-mapper/" },
-          { name: "OptiRAG (Layout-Aware Vision)", href: "/projects/optirag/" },
-        ],
-      },
-      uav: {
-        label: "Autonomous UAVs",
-        edges: ["cv", "matching", "modeling"],
-        projects: [
-          { name: "DeepGeo-Mapper (ROS 2 / Jetson)", href: "/projects/deepgeo-mapper/" },
-          { name: "Guidance & RRT Path Planning", href: "/domains/#uav" },
-        ],
-      },
-      rag: {
-        label: "LLM & RAG Systems",
-        edges: ["ml", "cv", "nlp", "db"],
-        projects: [
-          { name: "OptiRAG Semantic Cache", href: "/projects/optirag/" },
-          { name: "Nano-GPT Customizations", href: "https://github.com/Chitti-alt/Nano-GPT-testing" },
+          { name: "DeepGeo-Mapper (SuperPoint + LG)", href: "/projects/deepgeo-mapper/" },
+          { name: "Green Aero Propulsion (Incoming)", href: "/experience/" },
+          { name: "SUAS IITM Mapping CV", href: "/experience/#suas" },
         ],
       },
       nlp: {
         label: "NLP Pipelines",
-        edges: ["ml", "rag", "dsa"],
+        edges: ["ai", "rag", "cp"],
         projects: [
           { name: "NLP Support Ticket Classifier", href: "/projects/nlp-support-system/" },
-          { name: "OptiRAG", href: "/projects/optirag/" },
+          { name: "OptiRAG Parsing", href: "/projects/optirag/" },
+        ],
+      },
+      quant: {
+        label: "Quantitative Systems",
+        edges: ["ai", "cp", "api"],
+        projects: [
+          { name: "Cointegrated Pairs Pipeline", href: "/projects/pairs-trading-pipeline/" },
+          { name: "Pairs Trading Strategy", href: "https://github.com/Chitti-alt/Pairs-trading-strategy" },
+          { name: "JPMorgan Quant Research Cert", href: "/experience/#certifications" },
         ],
       },
       matching: {
         label: "Feature Matching",
-        edges: ["cv", "uav", "modeling"],
+        edges: ["cv", "edge"],
         projects: [
           { name: "SuperPoint + LightGlue Pipeline", href: "/projects/deepgeo-mapper/" },
           { name: "DP / GraphCut Seam Blending", href: "/projects/deepgeo-mapper/#blending" },
         ],
       },
-      modeling: {
-        label: "Computational Modeling",
-        edges: ["ml", "uav", "matching", "quant", "dsa"],
+      edge: {
+        label: "Edge & Jetson CV",
+        edges: ["cv", "matching", "api"],
         projects: [
-          { name: "FEA & CFD Foundations", href: "/domains/#modeling" },
-          { name: "Numerical Differentiation", href: "/domains/#modeling" },
+          { name: "DeepGeo-Mapper (ROS 2 / Jetson)", href: "/projects/deepgeo-mapper/" },
+          { name: "SUAS IITM Software Pipeline", href: "/experience/#suas" },
         ],
       },
-      quant: {
-        label: "Quantitative Systems",
-        edges: ["ml", "modeling", "db"],
+      cp: {
+        label: "DSA & Competitive Prog",
+        edges: ["ai", "nlp", "quant", "db"],
         projects: [
-          { name: "Cointegrated Pairs Pipeline", href: "/projects/pairs-trading-pipeline/" },
-          { name: "Pairs Trading Strategy", href: "https://github.com/Chitti-alt/Pairs-trading-strategy" },
-        ],
-      },
-      dsa: {
-        label: "Data Structures & Algos",
-        edges: ["nlp", "modeling", "db"],
-        projects: [
+          { name: "Codeforces Specialist (1589)", href: "/experience/#cp" },
           { name: "Huffman Encoding (C++)", href: "https://github.com/Chitti-alt/Huffman-encoding" },
         ],
       },
+      api: {
+        label: "Backend & REST APIs",
+        edges: ["rag", "edge", "quant", "db"],
+        projects: [
+          { name: "OptiRAG (FastAPI Async)", href: "/projects/optirag/" },
+          { name: "Wells Fargo Forage (Java)", href: "https://github.com/Chitti-alt/wells-fargo" },
+        ],
+      },
       db: {
-        label: "Database & Backend",
-        edges: ["rag", "quant", "dsa"],
+        label: "Databases & Systems",
+        edges: ["cp", "api"],
         projects: [
           { name: "Library Management System (MySQL)", href: "https://github.com/Chitti-alt/Library-Management-System" },
-          { name: "OptiRAG (FastAPI + ChromaDB)", href: "/projects/optirag/" },
+          { name: "ChromaDB Vector Store", href: "/projects/optirag/" },
         ],
       },
     };
@@ -215,7 +217,7 @@
         if (readout) {
           readout.classList.remove("active");
           readout.innerHTML =
-            "<span>Hover or click a domain node to explore connected implementations and projects.</span>";
+            "<span>Hover or click a node to explore connected software, AI, and quantitative work.</span>";
         }
         return;
       }
@@ -246,7 +248,7 @@
             }>${p.name}${isExt ? " ↗" : " →"}</a>`;
           })
           .join("");
-        readout.innerHTML = `<span class="map-readout-label">${info.label} work →</span>${chips}`;
+        readout.innerHTML = `<span class="map-readout-label">${info.label} →</span>${chips}`;
       }
     }
 
